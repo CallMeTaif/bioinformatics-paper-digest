@@ -38,12 +38,15 @@ NCBI_API_KEY = os.getenv("NCBI_API_KEY", "")
 
 # --- summarizer ---
 SUMMARIZER_PROVIDER = os.getenv("SUMMARIZER_PROVIDER", "google")
-SUMMARIZER_MODEL = os.getenv("SUMMARIZER_MODEL", "gemini-3.1-pro-preview")
+# Use the stable `-latest` alias, not a dated preview: Google retires preview
+# model names (gemini-3.1-pro-preview 404'd in Nov 2026, stalling publishing for
+# weeks). The alias always follows Google's current production pro model.
+SUMMARIZER_MODEL = os.getenv("SUMMARIZER_MODEL", "gemini-pro-latest")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 
 # --- abstract pre-screen (cheap model; reuses GEMINI_API_KEY for google) ---
 PRESCREEN_PROVIDER = os.getenv("PRESCREEN_PROVIDER", "google")
-PRESCREEN_MODEL = os.getenv("PRESCREEN_MODEL", "gemini-flash-lite-latest")
+PRESCREEN_MODEL = os.getenv("PRESCREEN_MODEL", "gemini-flash-latest")
 
 # --- verifier (Phase 2) ---
 VERIFIER_PROVIDER = os.getenv("VERIFIER_PROVIDER", "anthropic")

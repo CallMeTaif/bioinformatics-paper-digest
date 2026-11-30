@@ -41,12 +41,15 @@ _FATAL_MARKERS = (
     "credit balance", "billing", "quota", "insufficient",
     "authentication", "invalid api key", "invalid x-api-key",
     "permission denied", "unauthorized",
+    # A retired/renamed model 404s identically on every paper and won't fix
+    # itself — this once stalled publishing for weeks before being noticed.
+    "not found", "no longer available", "is not supported",
 )
 
 
 def _is_fatal(e: Exception) -> bool:
     code = getattr(e, "status_code", None) or getattr(e, "code", None)
-    if isinstance(code, int) and code in (401, 402, 403):
+    if isinstance(code, int) and code in (401, 402, 403, 404):
         return True
     msg = str(e).lower()
     return any(m in msg for m in _FATAL_MARKERS)

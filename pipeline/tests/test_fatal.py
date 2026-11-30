@@ -17,6 +17,13 @@ def test_billing_and_auth_are_fatal():
     assert _is_fatal(_Err("nope", status_code=403))
 
 
+def test_dead_model_is_fatal():
+    # A retired model 404s the same way on every paper — abort loudly, don't skip.
+    assert _is_fatal(Exception("404 NOT_FOUND: models/gemini-3.1-pro-preview is not found for API version"))
+    assert _is_fatal(Exception("This model is no longer available"))
+    assert _is_fatal(_Err("gone", status_code=404))
+
+
 def test_content_and_transient_are_not_fatal():
     assert not _is_fatal(Exception("503 the model is overloaded"))
     assert not _is_fatal(Exception("Gemini returned non-JSON summary"))
