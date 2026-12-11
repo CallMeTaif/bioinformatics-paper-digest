@@ -51,6 +51,15 @@ const estTotal = (total * 0.19).toFixed(2);
       <ul class="skips" id="skips-list"></ul>
     </div>
 
+    <h2 class="sec">Reader feedback</h2>
+    <p class="run-meta" id="fb-meta">Loading…</p>
+    <div class="tbl-wrap">
+      <table class="tbl" id="fb-tbl" hidden>
+        <thead><tr><th>Paper</th><th>Accurate</th><th>Not quite</th><th>Latest note</th></tr></thead>
+        <tbody id="fb-body"></tbody>
+      </table>
+    </div>
+
     <div class="cols2">
       <div>
         <h2 class="sec">By topic</h2>
@@ -99,6 +108,7 @@ const estTotal = (total * 0.19).toFixed(2);
     .st.flagged { color: var(--nt-g); border-color: var(--nt-g); }
     .skips { color: var(--muted); font-size: 0.88rem; padding-left: 18px; }
     .skips .reason { font-family: var(--font-mono); font-size: 0.8rem; }
+    .tbl-wrap { overflow-x: auto; }
     .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
     .foot-note { color: var(--muted); font-size: 0.78rem; margin: 30px 0 70px; }
     @media (max-width: 720px) { .cols2 { grid-template-columns: 1fr; } .frow { grid-template-columns: 120px 1fr 40px; } }
@@ -106,7 +116,7 @@ const estTotal = (total * 0.19).toFixed(2);
 
   <script>
     import { supabase, onceSession } from '../lib/supabase';
-    import { tagLabel } from '../lib/papers';
+    import { tagLabel, allPapers } from '../lib/papers';
     const ADMIN = 'ai.taif.alharbi@gmail.com';
     const esc = (s: any) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
 
@@ -118,6 +128,7 @@ const estTotal = (total * 0.19).toFixed(2);
       document.getElementById('dash')!.hidden = false;
       renderNextRun();
       fetchStats();
+      fetchFeedback();
     });
 
     function renderNextRun() {
@@ -131,6 +142,32 @@ const estTotal = (total * 0.19).toFixed(2);
           return;
         }
       }
+    }
+
+    // Reader votes per paper, papers with "Not quite" first (RLS: admin-only read).
+    async function fetchFeedback() {
+      const meta = document.getElementById('fb-meta')!;
+      const { data, error } = await supabase!
+        .from('summary_feedback').select('paper_slug,helpful,comment,created_at')
+        .order('created_at', { ascending: false }).limit(1000);
+      if (error) { meta.textContent = 'Could not load feedback (has supabase/summary_feedback.sql been run?).'; return; }
+      if (!data || !data.length) { meta.textContent = 'No reader feedback yet.'; return; }
+      const titles = new Map(allPapers().map((p) => [p.slug, p.title]));
+      const agg = new Map<string, { yes: number; no: number; note: string }>();
+      for (const r of data as any[]) {
+        const a = agg.get(r.paper_slug) ?? { yes: 0, no: 0, note: '' };
+        if (r.helpful) a.yes++; else a.no++;
+        if (!a.note && r.comment) a.note = r.comment;   // rows are newest-first
+        agg.set(r.paper_slug, a);
+      }
+      const rows = [...agg.entries()].sort((x, y) => y[1].no - x[1].no || (y[1].yes + y[1].no) - (x[1].yes + x[1].no));
+      const total = data.length, neg = (data as any[]).filter((r) => !r.helpful).length;
+      meta.textContent = `${total} vote${total === 1 ? '' : 's'} · ${neg} “not quite”`;
+      document.getElementById('fb-body')!.innerHTML = rows.map(([slug, a]) =>
+        `<tr><td class="td-title"><a href="/paper/${esc(slug)}">${esc(titles.get(slug) ?? slug)}</a></td>` +
+        `<td class="td-num">${a.yes}</td><td class="td-num">${a.no ? `<span class="st flagged">${a.no}</span>` : '0'}</td>` +
+        `<td>${a.note ? esc(a.note) : '—'}</td></tr>`).join('');
+      document.getElementById('fb-tbl')!.hidden = false;
     }
 
     async function fetchStats() {

@@ -182,7 +182,7 @@ a:hover { text-decoration: underline; }
 .chip.diff { text-transform: capitalize; }
 
 /* --- detail page --- */
-.detail { display: grid; grid-template-columns: 1fr 280px; gap: 36px; padding: 32px 0 80px; }
+.detail { display: grid; grid-template-columns: 1fr 280px; gap: 36px; padding: 32px 0 40px; }
 .detail h1 { font-family: var(--font-read); font-weight: 600; font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 0 0 10px; letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }
 .byline { color: var(--muted); font-size: 0.95rem; margin-bottom: 6px; }
 .doi { font-family: var(--font-mono); font-size: 0.85rem; }
@@ -240,6 +240,65 @@ a:hover { text-decoration: underline; }
 .share-btn:hover { color: var(--primary); border-color: var(--primary); text-decoration: none; }
 .share-btn svg { width: 17px; height: 17px; }
 .share-btn.copied { color: var(--nt-a); border-color: var(--nt-a); }
+
+/* --- cite box (paper sidebar) --- */
+.cite-box { margin-top: 18px; }
+.cite-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.cite-head .share-label { margin-bottom: 0; }
+.cite-tabs { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+.cite-tab {
+  background: none; border: none; color: var(--muted); font-family: var(--font-ui);
+  font-size: 0.74rem; padding: 4px 9px; border-radius: 6px; cursor: pointer;
+}
+.cite-tab.on { background: color-mix(in srgb, var(--primary) 18%, transparent); color: var(--primary); }
+.cite-tab:focus-visible, .cite-copy:focus-visible, .fb-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.cite-out {
+  margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.55;
+  color: var(--text); white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow: auto;
+}
+.cite-copy {
+  margin-top: 8px; width: 100%; background: transparent; color: var(--primary);
+  border: 1px solid var(--primary); border-radius: 8px; padding: 8px; cursor: pointer;
+  font-family: var(--font-ui); font-size: 0.85rem; font-weight: 500;
+}
+.cite-copy:hover { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+
+/* --- summary accuracy feedback --- */
+.fb {
+  margin: 8px 0 28px; padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 70%, transparent); max-width: 70ch;
+}
+.fb-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.fb-q { font-size: 0.95rem; color: var(--text); }
+.fb-btns { display: flex; gap: 8px; }
+.fb-btn {
+  background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 8px;
+  padding: 7px 14px; cursor: pointer; font-family: var(--font-ui); font-size: 0.85rem;
+  transition: border-color .15s, color .15s;
+}
+.fb-btn:hover { border-color: var(--primary); color: var(--primary); }
+.fb-more { display: flex; flex-direction: column; gap: 8px; }
+.fb-more label { font-size: 0.9rem; color: var(--text); }
+.fb-opt { color: var(--muted); }
+.fb-more textarea {
+  background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 8px;
+  padding: 9px 11px; font-family: var(--font-ui); font-size: 0.9rem; resize: vertical;
+}
+.fb-more textarea:focus { outline: none; border-color: var(--primary); }
+.fb-send {
+  align-self: flex-start; background: var(--primary); color: #04211d; border: none; border-radius: 8px;
+  padding: 8px 14px; font-weight: 600; cursor: pointer; font-family: var(--font-ui); font-size: 0.85rem;
+}
+.fb-done { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+/* --- related papers (below the reading area) --- */
+.related { border-top: 1px solid var(--border); padding: 26px 0 80px; }
+.related-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.related-head h2 { margin: 0; font-size: 1.1rem; font-weight: 650; }
+.related-head a { font-size: 0.88rem; white-space: nowrap; }
+.related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 760px) { .related-grid { grid-template-columns: 1fr; } }
 
 /* reading progress bar */
 #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--primary); z-index: 40; }

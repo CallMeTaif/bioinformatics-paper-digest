@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ReadingStatus from '../../components/ReadingStatus.astro';
 import { allPapers, getPaper, SUMMARY_SECTIONS, accentVar, formatDate, readingMinutes, tagLabel } from '../../lib/papers';
+import { citationText, bibtex } from '../../lib/cite';
 
 export function getStaticPaths() {
   return allPapers().map((p) => ({ params: { slug: p.slug } }));
@@ -24,6 +25,19 @@ const tx = encodeURIComponent(paper.title);
 const shareX = `https://twitter.com/intent/tweet?text=${tx}&url=${u}`;
 const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
 const shareWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(paper.title + ' ' + shareUrl)}`;
+
+const citation = citationText(paper);
+const bib = bibtex(paper);
+
+// Related: newest papers in the same topic, then same difficulty, then newest overall.
+const others = allPapers().filter((p) => p.slug !== paper.slug);
+const topicOf = (p: typeof paper) => p.subfield_tags?.[0] ?? 'bioinformatics';
+const related = [
+  ...others.filter((p) => topicOf(p) === tag),
+  ...others.filter((p) => p.difficulty_level === paper.difficulty_level),
+  ...others,
+].filter((p, i, arr) => arr.indexOf(p) === i).slice(0, 3);
+const sameTopicCount = others.filter((p) => topicOf(p) === tag).length;
 ---
 <Base title={`${paper.title} — BioRead`} description={paper.summary.tldr}>
   <div id="progress"></div>
@@ -47,6 +61,24 @@ const shareWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(p
           </section>
         ))}
       </div>
+
+      {authEnabled && (
+        <div class="fb" id="fb" data-slug={paper.slug}>
+          <div class="fb-row" id="fb-ask">
+            <span class="fb-q">Was this summary accurate?</span>
+            <div class="fb-btns">
+              <button type="button" class="fb-btn" data-v="yes">Yes</button>
+              <button type="button" class="fb-btn" data-v="no">Not quite</button>
+            </div>
+          </div>
+          <form class="fb-more" id="fb-more" hidden>
+            <label for="fb-note">What's off? <span class="fb-opt">(optional)</span></label>
+            <textarea id="fb-note" maxlength="1000" rows="3" placeholder="e.g. a number is wrong, or a key finding is missing"></textarea>
+            <button type="submit" class="fb-send">Send feedback</button>
+          </form>
+          <p class="fb-done" id="fb-done" hidden>Thanks — your feedback helps keep summaries accurate.</p>
+        </div>
+      )}
 
       {hostedPdf && (
         <section class="pdf-section">
@@ -81,6 +113,19 @@ const shareWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(p
         {hostedPdf && <a class="btn btn-secondary" href={hostedPdf} download>Download PDF ↓</a>}
       </div>
 
+      <div class="cite-box">
+        <div class="cite-head">
+          <span class="share-label">Cite</span>
+          <div class="cite-tabs" role="tablist" aria-label="Citation format">
+            <button type="button" class="cite-tab on" role="tab" aria-selected="true" data-fmt="text">Citation</button>
+            <button type="button" class="cite-tab" role="tab" aria-selected="false" data-fmt="bib">BibTeX</button>
+          </div>
+        </div>
+        <pre class="cite-out" id="cite-text">{citation}</pre>
+        <pre class="cite-out" id="cite-bib" hidden>{bib}</pre>
+        <button type="button" class="cite-copy" id="cite-copy">Copy citation</button>
+      </div>
+
       <div class="share">
         <span class="share-label">Share</span>
         <div class="share-row">
@@ -100,6 +145,70 @@ const shareWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(p
       </div>
     </aside>
   </div>
+
+  {related.length > 0 && (
+    <section class="related">
+      <div class="related-head">
+        <h2>More on {tagLabel(tag)}</h2>
+        {sameTopicCount > 3 && (
+          <a href={`/library?topic=${encodeURIComponent(tag)}`}>All {sameTopicCount + 1} papers →</a>
+        )}
+      </div>
+      <div class="related-grid">
+        {related.map((p) => (
+          <article class="ed-card" style={`--acc:${accentVar(p.tag_accent)}`}>
+            <a class="t" href={`/paper/${p.slug}`}>{p.title}</a>
+            <div class="m">{p.venue ?? 'Unknown venue'} · {formatDate(p.publication_date)} · {readingMinutes(p)} min</div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <script>
+    import { supabase } from '../../lib/supabase';
+
+    // "Was this summary accurate?" — anyone may vote; the table is insert-only
+    // for the public (see supabase/summary_feedback.sql).
+    const fb = document.getElementById('fb');
+    if (fb && supabase) {
+      const slug = fb.dataset.slug!;
+      const key = `fb:${slug}`;
+      const ask = document.getElementById('fb-ask')!;
+      const more = document.getElementById('fb-more') as HTMLFormElement;
+      const done = document.getElementById('fb-done')!;
+      const finish = (msg?: string) => {
+        ask.hidden = true; more.hidden = true; done.hidden = false;
+        if (msg) done.textContent = msg;
+      };
+      let voted = false;
+      try { voted = localStorage.getItem(key) === '1'; } catch {}
+      if (voted) finish('Thanks — you already rated this summary.');
+
+      const send = async (helpful: boolean, comment: string | null) => {
+        const { data } = await supabase!.auth.getSession();
+        const { error } = await supabase!.from('summary_feedback').insert({
+          paper_slug: slug, helpful, comment, user_id: data.session?.user.id ?? null,
+        });
+        if (error) { finish('Couldn’t send that — please try again later.'); return; }
+        try { localStorage.setItem(key, '1'); } catch {}
+        finish();
+      };
+
+      fb.querySelectorAll<HTMLButtonElement>('.fb-btn').forEach((b) =>
+        b.addEventListener('click', () => {
+          if (b.dataset.v === 'yes') { send(true, null); return; }
+          ask.hidden = true; more.hidden = false;
+          (document.getElementById('fb-note') as HTMLTextAreaElement).focus();
+        }),
+      );
+      more.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const note = (document.getElementById('fb-note') as HTMLTextAreaElement).value.trim();
+        send(false, note || null);
+      });
+    }
+  </script>
 
   <script is:inline>
     const bar = document.getElementById('progress');
@@ -121,6 +230,39 @@ const shareWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(p
         copyBtn.setAttribute('title', 'Copied!');
         setTimeout(() => { copyBtn.classList.remove('copied'); copyBtn.setAttribute('title', t); }, 1500);
       } catch (e) { /* clipboard blocked — no-op */ }
+    });
+
+    // Cite box: switch format, copy the visible one.
+    const citeText = document.getElementById('cite-text');
+    const citeBib = document.getElementById('cite-bib');
+    const citeCopy = document.getElementById('cite-copy');
+    let citeFmt = 'text';
+    document.querySelectorAll('.cite-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        citeFmt = tab.dataset.fmt;
+        document.querySelectorAll('.cite-tab').forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('on', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        citeText.hidden = citeFmt !== 'text';
+        citeBib.hidden = citeFmt !== 'bib';
+        citeCopy.textContent = citeFmt === 'bib' ? 'Copy BibTeX' : 'Copy citation';
+      });
+    });
+    citeCopy?.addEventListener('click', async () => {
+      const el = citeFmt === 'bib' ? citeBib : citeText;
+      const label = citeCopy.textContent;
+      try {
+        await navigator.clipboard.writeText(el.textContent.trim());
+        citeCopy.textContent = 'Copied ✓';
+      } catch (e) {
+        // Clipboard blocked: select the text so the reader can copy it manually.
+        const r = document.createRange(); r.selectNodeContents(el);
+        const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        citeCopy.textContent = 'Selected — press ⌘C';
+      }
+      setTimeout(() => { citeCopy.textContent = label; }, 1600);
     });
   </script>
 </Base>
