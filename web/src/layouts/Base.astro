@@ -1,7 +1,26 @@
 ---
 import '../styles/global.css';
-interface Props { title?: string; description?: string; }
-const { title = 'BioRead', description = 'AI-summarized, open-access bioinformatics research — verified and updated three times a week.' } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;        // link-preview image path, e.g. /og/<slug>.png
+  type?: 'website' | 'article';
+  noindex?: boolean;     // keep private/utility pages out of search
+  jsonLd?: object;       // structured data for search engines
+}
+const {
+  title = 'BioRead',
+  description = 'Clear, few-minute summaries of the strongest new open-access bioinformatics research — three new papers a week.',
+  image = '/og/default.png',
+  type = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+const site = Astro.site ?? new URL('https://www.bioread.bio');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image, site).href;
+// Escape "</" so the JSON can't close the script tag early.
+const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;
 // Only surface accounts UI once Supabase is configured (env vars present at build).
 // Until then the site looks exactly as before — nothing half-wired goes live.
 const authEnabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
@@ -13,6 +32,29 @@ const authEnabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.e
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <!-- link previews (Open Graph + X/Twitter) -->
+    <meta property="og:site_name" content="BioRead" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {ldJson && <script type="application/ld+json" set:html={ldJson} />}
+    {import.meta.env.PROD && (
+      <>
+        <!-- Vercel Web Analytics (cookieless). Active once enabled in the Vercel project. -->
+        <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+        <script is:inline defer src="/_vercel/insights/script.js"></script>
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="BioRead" href="/rss.xml" />
     <!-- fonts -->

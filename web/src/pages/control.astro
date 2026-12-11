@@ -16,7 +16,7 @@ const byTopic = countBy((p) => tagLabel(p.subfield_tags?.[0] ?? 'bioinformatics'
 const bySource = countBy((p) => sourceLabel(p.source));
 const estTotal = (total * 0.19).toFixed(2);
 ---
-<Base title="Control Room — BioRead" description="Private pipeline dashboard.">
+<Base title="Control Room — BioRead" description="Private pipeline dashboard." noindex>
   <div id="gate" class="cr-gate"><span class="cr-spinner" aria-hidden="true"></span></div>
 
   <div id="dash" hidden>

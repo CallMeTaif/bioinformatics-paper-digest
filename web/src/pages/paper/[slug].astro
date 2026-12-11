@@ -38,8 +38,37 @@ const related = [
   ...others,
 ].filter((p, i, arr) => arr.indexOf(p) === i).slice(0, 3);
 const sameTopicCount = others.filter((p) => topicOf(p) === tag).length;
+
+// Structured data: this page is BioRead's summary (an Article) that is based on
+// the original paper (a ScholarlyArticle, identified by its DOI).
+const siteUrl = (Astro.site ?? new URL('https://www.bioread.bio')).href.replace(/\/$/, '');
+const doiUrl = paper.doi ? `https://doi.org/${paper.doi}` : undefined;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: paper.title.length > 110 ? paper.title.slice(0, 107) + '…' : paper.title,
+  description: paper.summary.tldr,
+  url: shareUrl,
+  image: `${siteUrl}/og/${paper.slug}.png`,
+  datePublished: paper.date_posted,
+  inLanguage: 'en',
+  about: tagLabel(tag),
+  author: { '@type': 'Organization', name: 'BioRead', url: siteUrl },
+  publisher: { '@type': 'Organization', name: 'BioRead', url: siteUrl, logo: { '@type': 'ImageObject', url: `${siteUrl}/favicon.svg` } },
+  isBasedOn: {
+    '@type': 'ScholarlyArticle',
+    name: paper.title,
+    author: (paper.authors ?? []).map((name) => ({ '@type': 'Person', name })),
+    datePublished: paper.publication_date ?? undefined,
+    isPartOf: paper.venue ? { '@type': 'Periodical', name: paper.venue } : undefined,
+    url: doiUrl ?? originalLink ?? undefined,
+    sameAs: doiUrl,
+    identifier: paper.doi ? { '@type': 'PropertyValue', propertyID: 'DOI', value: paper.doi } : undefined,
+    license: paper.license && paper.license !== 'unknown' ? paper.license : undefined,
+  },
+};
 ---
-<Base title={`${paper.title} — BioRead`} description={paper.summary.tldr}>
+<Base title={`${paper.title} — BioRead`} description={paper.summary.tldr} image={`/og/${paper.slug}.png`} type="article" jsonLd={jsonLd}>
   <div id="progress"></div>
 
   <div class="detail">
