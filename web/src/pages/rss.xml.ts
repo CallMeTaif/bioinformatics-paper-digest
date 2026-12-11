@@ -13,7 +13,11 @@ export function GET(context: APIContext) {
     description:
       'Clear, few-minute summaries of the strongest new open-access bioinformatics research — three new papers a week.',
     site: context.site ?? 'https://www.bioread.bio',
-    customData: '<language>en</language>',
+    // The self link is recommended by the W3C feed validator.
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
+    customData:
+      '<language>en</language>' +
+      `<atom:link href="${new URL('/rss.xml', context.site ?? 'https://www.bioread.bio').href}" rel="self" type="application/rss+xml"/>`,
     items: papers.map((p) => {
       const topic = tagLabel(p.subfield_tags?.[0] ?? 'bioinformatics');
       const meta = [p.venue, p.is_preprint ? 'preprint' : null].filter(Boolean).join(' · ');
