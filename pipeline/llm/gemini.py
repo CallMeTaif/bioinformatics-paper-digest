@@ -50,12 +50,17 @@ class GeminiSummarizer:
             raise ValueError("GEMINI_API_KEY is required for the Gemini summarizer")
         # Imported lazily so the package imports fine without the key/SDK.
         from google import genai  # type: ignore
+        from google.genai import types  # type: ignore
 
         self._genai = genai
-        # Client-level timeout is the hard ceiling; each request overrides it
-        # with an adaptive value (see summarize). Without any timeout a stalled
-        # connection blocks forever — this hung a run for 3.5h once.
-        self._client = genai.Client(api_key=api_key)
+        # Pin api_version to v1beta: newer google-genai SDKs default to v1, where
+        # the current models and `-latest` aliases (e.g. gemini-pro-latest) 404.
+        # v1beta carries the full catalog. (This broke CI while local — on an older
+        # SDK defaulting to v1beta — kept working.)
+        self._client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(api_version="v1beta"),
+        )
         self.name = "google"
         self.model = model
 
@@ -91,7 +96,7 @@ class GeminiSummarizer:
                     response_mime_type="application/json",
                     response_schema=self._response_schema(),
                     temperature=0.2,
-                    http_options=types.HttpOptions(timeout=timeout_ms),
+                    http_options=types.HttpOptions(timeout=timeout_ms, api_version="v1beta"),
                 ),
             ),
             what="gemini",

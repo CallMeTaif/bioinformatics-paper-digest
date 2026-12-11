@@ -86,9 +86,14 @@ class GeminiPrescreener:
         if not api_key:
             raise ValueError("GEMINI_API_KEY is required for the Gemini pre-screen")
         from google import genai  # type: ignore
+        from google.genai import types  # type: ignore
 
         self._genai = genai
-        self._client = genai.Client(api_key=api_key)
+        # Pin v1beta — newer SDKs default to v1, where current models/aliases 404.
+        self._client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(api_version="v1beta"),
+        )
         self.name = "google"
         self.model = model
 
@@ -105,7 +110,7 @@ class GeminiPrescreener:
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
                 temperature=0.1,
-                http_options=types.HttpOptions(timeout=int(timeout_for_text(prompt) * 1000)),
+                http_options=types.HttpOptions(timeout=int(timeout_for_text(prompt) * 1000), api_version="v1beta"),
             ),
         )
         data = _parse_json_object(resp.text or "")
