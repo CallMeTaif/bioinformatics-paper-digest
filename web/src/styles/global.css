@@ -304,6 +304,9 @@ a:hover { text-decoration: underline; }
 #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--primary); z-index: 40; }
 
 footer.site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; padding: 28px 0; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.rss-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.82rem; }
+.rss-link:hover { color: var(--nt-g); text-decoration: none; }
 
 @media (max-width: 820px) {
   .detail { grid-template-columns: 1fr; }
