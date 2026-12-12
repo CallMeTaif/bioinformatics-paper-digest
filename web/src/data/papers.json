@@ -1,5 +1,52 @@
 [
   {
+    "slug": "from-cluster-to-claim-calibrating-interpretation-in-single-c-1b5e4e",
+    "doi": "10.1002/ggn2.70045",
+    "title": "From Cluster to Claim: Calibrating Interpretation in Single‐Cell Transcriptomics",
+    "authors": [
+      "Shutong Lin",
+      "Guangchuang Yu"
+    ],
+    "venue": "Advanced Genetics",
+    "publication_date": "2026-08-27",
+    "source": "openalex",
+    "is_preprint": false,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "original_url": "https://doi.org/10.1002/ggn2.70045",
+    "pdf_original_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ggn2.70045",
+    "hosted_pdf_path": null,
+    "can_host": true,
+    "abstract": "The widespread adoption of single-cell transcriptomics has expanded our ability to study cellular heterogeneity and molecular states. However, the high-resolution view it provides can also make it easier for descriptive data patterns to be translated into biological claims that go beyond the underlying evidence. We advocate a more calibrated approach to interpretation in single-cell transcriptomic studies. We focus on two common points of vulnerability: the direct equation of computational clusters with biological cell types and the treatment of pathway enrichment as sufficient evidence for mechanistic conclusions. These examples are offered as illustrations rather than as a systematic survey of the field. We therefore propose a three-tier logical framework-Observation, Inference, and Claim-to clarify the boundaries between statistical results, biological interpretation, and mechanistic claims. Single-cell transcriptomics is powerful for hypothesis generation, state discovery, and heterogeneity profiling, but strong mechanistic claims still require orthogonal validation. As large language models (LLMs) are increasingly used in cell-type annotation and biological narrative generation, explicit calibration between evidence strength and claim strength becomes even more important.",
+    "subfield_tags": [
+      "single-cell"
+    ],
+    "tag_accent": "A",
+    "difficulty_level": "intro",
+    "summary": {
+      "tldr": "The authors propose a three-tier logical framework of Observation, Inference, and Claim to prevent researchers from over-interpreting single-cell transcriptomics data.",
+      "problem": "The high resolution of single-cell transcriptomics data often leads researchers to translate descriptive computational patterns into unsupported biological or mechanistic claims without sufficient evidence.",
+      "methods": "The authors present a conceptual analysis focusing on two common vulnerabilities in single-cell studies: equating computational clusters with cell types and using pathway enrichment as proof of mechanism. They propose a three-tier logical framework consisting of Observation, Inference, and Claim to calibrate interpretation.",
+      "findings": "The paper identifies that single-cell transcriptomics is highly effective for hypothesis generation, state discovery, and profiling heterogeneity, but insufficient on its own for strong mechanistic claims. The authors establish that computational clusters should not be directly equated with biological cell types, and pathway enrichment does not provide sufficient evidence for mechanistic conclusions without orthogonal validation. They also note that the increasing use of large language models for cell-type annotation exacerbates the need for strict evidence calibration.",
+      "why": "This framework helps researchers maintain scientific rigor and avoid overstating conclusions, which is especially critical as automated tools like large language models become common in biological narrative generation.",
+      "limitations": "The paper explicitly notes that the examples of interpretation vulnerabilities are provided as illustrations rather than as a comprehensive or systematic survey of the entire single-cell transcriptomics field.",
+      "takeaway": "Researchers should use a structured Observation-Inference-Claim framework to ensure their biological and mechanistic claims do not exceed the actual statistical evidence provided by single-cell transcriptomic data.",
+      "topic": "single-cell",
+      "difficulty": "intro",
+      "model": "gemini-pro-latest",
+      "provider": "google"
+    },
+    "summary_provider": "google",
+    "used_full_text": false,
+    "verifier_score": 0.98,
+    "verifier_verdict": "pass",
+    "verifier_provider": "anthropic",
+    "verifier_notes": "The summary accurately reflects the paper's abstract and framework with no fabricated facts.",
+    "verifier_unsupported_claims": [],
+    "status": "published",
+    "date_posted": "2026-12-12T01:13:59.784846+00:00"
+  },
+  {
     "slug": "a-scalable-method-for-validated-data-extraction-from-electro-3fce80",
     "doi": "10.1177/2993091x261492372",
     "title": "A Scalable Method for Validated Data Extraction from Electronic Health Records with Large Language Models",
