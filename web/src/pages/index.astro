@@ -33,7 +33,7 @@ const leadTag = lead ? tagLabel(lead.subfield_tags?.[0] ?? 'bioinformatics') : '
           <p class="dek">{lead.summary.tldr}</p>
           <div class="meta">{lead.venue ?? 'Unknown venue'} · {formatDate(lead.publication_date)} · {readingMinutes(lead)} min read</div>
           <div class="ed-feat-foot">
-            <span class="chip tag" style={`--chip-accent:${accentVar(lead.tag_accent)}`}>{leadTag}</span>
+            <a class="chip tag" href={`/topic/${lead.subfield_tags?.[0] ?? 'bioinformatics'}`} style={`--chip-accent:${accentVar(lead.tag_accent)}`}>{leadTag}</a>
             <a class="ed-read" href={`/paper/${lead.slug}`}>Read →</a>
           </div>
         </article>

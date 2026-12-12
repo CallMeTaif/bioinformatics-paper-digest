@@ -15,7 +15,7 @@ const tags = [...ALL_TOPICS].sort((a, b) => tagLabel(a).localeCompare(tagLabel(b
   <div class="basepair-divider" role="presentation"></div>
 
   <div class="filters">
-    <input id="q" class="search" type="search" placeholder="Search titles and summaries…" autocomplete="off" />
+    <input id="q" class="search" type="search" placeholder="Search papers, methods, genes, authors…" autocomplete="off" aria-label="Search the library" />
     <select id="f-source" class="filter"><option value="">All sources</option>{sources.map((s) => <option value={s}>{sourceLabel(s)}</option>)}</select>
     <select id="f-type" class="filter"><option value="">All types</option><option value="published">Published</option><option value="preprint">Preprint</option></select>
     <select id="f-diff" class="filter"><option value="">Any difficulty</option><option value="intro">Intro</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
@@ -31,15 +31,17 @@ const tags = [...ALL_TOPICS].sort((a, b) => tagLabel(a).localeCompare(tagLabel(b
         <article class="ed-card lib-card"
           style={`--acc:${accentVar(p.tag_accent)}`}
           data-hay={hay}
+          data-slug={p.slug}
           data-source={p.source}
           data-type={p.is_preprint ? 'preprint' : 'published'}
           data-diff={p.difficulty_level}
           data-tag={tag}>
           <div class="m">{p.venue ?? 'Unknown venue'} · {formatDate(p.publication_date)} · {readingMinutes(p)} min read</div>
           <a class="t" href={`/paper/${p.slug}`}>{p.title}</a>
-          <p>{p.summary.tldr}</p>
+          <p class="tldr-line">{p.summary.tldr}</p>
+          <p class="hit" hidden></p>
           <div class="chips">
-            <span class="chip tag" style={`--chip-accent:${accentVar(p.tag_accent)}`}>{tagLabel(tag)}</span>
+            <a class="chip tag" href={`/topic/${tag}`} style={`--chip-accent:${accentVar(p.tag_accent)}`}>{tagLabel(tag)}</a>
             <span class="chip diff">{p.difficulty_level}</span>
           </div>
           <ReadingStatus slug={p.slug} compact={true} />
@@ -55,31 +57,79 @@ const tags = [...ALL_TOPICS].sort((a, b) => tagLabel(a).localeCompare(tagLabel(b
     const fType = document.getElementById('f-type');
     const fDiff = document.getElementById('f-diff');
     const fTag = document.getElementById('f-tag');
+    const grid = document.getElementById('lib');
     const cards = Array.from(document.querySelectorAll('.lib-card'));
     const countEl = document.getElementById('count');
     const emptyEl = document.getElementById('empty');
+
+    // Full-text search via the Pagefind index built at deploy time. It searches
+    // inside every summary (with word variants), ranks by relevance and returns a
+    // highlighted snippet. If the index isn't there (local dev), fall back to a
+    // plain text match.
+    let pf, pfTried = false;
+    async function pagefind() {
+      if (!pfTried) {
+        pfTried = true;
+        try { pf = await import('/pagefind/pagefind.js'); await pf.options({ excerptLength: 22 }); }
+        catch (e) { pf = null; }
+      }
+      return pf;
+    }
+    let hits = null;   // null = no search; 'plain' = fallback; Map(slug -> {rank, excerpt})
+    let seq = 0;
+    async function search(term) {
+      const mine = ++seq;
+      if (!term) { hits = null; return true; }
+      const p = await pagefind();
+      if (!p) { hits = 'plain'; return mine === seq; }
+      const res = await p.search(term);
+      const data = await Promise.all(res.results.slice(0, 100).map((r) => r.data()));
+      if (mine !== seq) return false;            // a newer keystroke superseded this one
+      const m = new Map();
+      data.forEach((d, i) => {
+        const slug = (d.url.split('/paper/')[1] || '').replace(/\/.*$/, '').replace(/\.html$/, '');
+        if (slug && !m.has(slug)) m.set(slug, { rank: i, excerpt: d.excerpt });
+      });
+      hits = m;
+      return true;
+    }
 
     function apply() {
       const term = (q.value || '').trim().toLowerCase();
       const src = fSource.value, type = fType.value, diff = fDiff.value, tag = fTag.value;
       let shown = 0;
       for (const c of cards) {
-        const ok =
-          (!term || c.dataset.hay.includes(term)) &&
+        const h = hits instanceof Map ? hits.get(c.dataset.slug) : null;
+        const termOk = !term || hits === null || (hits === 'plain' ? c.dataset.hay.includes(term) : !!h);
+        const ok = termOk &&
           (!src || c.dataset.source === src) &&
           (!type || c.dataset.type === type) &&
           (!diff || c.dataset.diff === diff) &&
           (!tag || c.dataset.tag === tag);
         c.hidden = !ok;
+        // Show the matching snippet in place of the TL;DR while searching.
+        const hit = c.querySelector('.hit'), tl = c.querySelector('.tldr-line');
+        if (h && ok) { hit.innerHTML = h.excerpt; hit.hidden = false; tl.hidden = true; }
+        else { hit.hidden = true; tl.hidden = false; }
         if (ok) shown++;
       }
-      countEl.textContent = shown + ' of ' + cards.length + ' papers';
+      // Most relevant first while searching; newest first otherwise.
+      const order = hits instanceof Map
+        ? [...cards].sort((a, b) => (hits.get(a.dataset.slug)?.rank ?? 1e9) - (hits.get(b.dataset.slug)?.rank ?? 1e9))
+        : cards;
+      order.forEach((c) => grid.appendChild(c));
+      countEl.textContent = term
+        ? `${shown} result${shown === 1 ? '' : 's'} for “${q.value.trim()}”`
+        : `${shown} of ${cards.length} papers`;
       emptyEl.hidden = shown !== 0;
     }
-    [q, fSource, fType, fDiff, fTag].forEach((el) => {
-      el.addEventListener('input', apply);
-      el.addEventListener('change', apply);
+
+    let timer;
+    q.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => { if (await search(q.value.trim())) apply(); }, 140);
     });
+    [fSource, fType, fDiff, fTag].forEach((el) => el.addEventListener('change', apply));
 
     // Pre-select filters from the URL (e.g. /library?topic=genomics from the home
     // page "See all" links), so the Library opens already filtered.
@@ -89,5 +139,6 @@ const tags = [...ALL_TOPICS].sort((a, b) => tagLabel(a).localeCompare(tagLabel(b
     setIf(fDiff, 'diff'); setIf(fTag, 'topic');
 
     apply();
+    if (q.value.trim()) search(q.value.trim()).then((ok) => ok && apply());
   </script>
 </Base>

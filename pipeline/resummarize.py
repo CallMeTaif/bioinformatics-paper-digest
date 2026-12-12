@@ -53,6 +53,8 @@ def resummarize_one(r: dict, summarizer, verifier) -> dict | None:
         print(f"  new summary flagged (score {verdict.score:.2f}) — keeping the old one")
         return None
     fresh["date_posted"] = r.get("date_posted")
+    if r.get("key_terms"):                     # keep existing key terms
+        fresh["key_terms"] = r["key_terms"]
     for k in ("hosted_pdf_path", "can_host"):
         if r.get(k) is not None:
             fresh[k] = r[k]

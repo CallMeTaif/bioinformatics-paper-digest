@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReadingStatus from '../../components/ReadingStatus.astro';
+import {
+  allPapers, topicsWithPapers, topicTitle, TOPIC_INTROS, accentVar, formatDate, readingMinutes,
+} from '../../lib/papers';
+
+export function getStaticPaths() {
+  return topicsWithPapers().map(({ tag }) => ({ params: { slug: tag } }));
+}
+
+const tag = Astro.params.slug!;
+const papers = allPapers().filter((p) => (p.subfield_tags?.[0] ?? 'bioinformatics') === tag);
+const title = topicTitle(tag);
+const intro = TOPIC_INTROS[tag] ?? '';
+const accent = accentVar(papers[0]?.tag_accent ?? null);
+const count = papers.length;
+---
+<Base
+  title={`${title} — BioRead`}
+  description={`${intro} ${count} plain-language paper summar${count === 1 ? 'y' : 'ies'} on BioRead.`}
+  image={`/og/topic/${tag}.png`}
+>
+  <section class="topic-hero" style={`--acc:${accent}`}>
+    <a class="topic-eyebrow" href="/topics">Topic</a>
+    <h1>{title}</h1>
+    {intro && <p class="topic-intro">{intro}</p>}
+    <div class="topic-meta">
+      {count} paper{count === 1 ? '' : 's'}{papers[0] && <> · updated {formatDate(papers[0].date_posted ?? papers[0].publication_date)}</>}
+      · <a href={`/library?topic=${encodeURIComponent(tag)}`}>Search &amp; filter in the Library →</a>
+    </div>
+  </section>
+  <div class="basepair-divider" role="presentation"></div>
+
+  <div class="grid topic-grid">
+    {papers.map((p) => (
+      <article class="ed-card" style={`--acc:${accentVar(p.tag_accent)}`}>
+        <div class="m">{p.venue ?? 'Unknown venue'} · {formatDate(p.publication_date)} · {readingMinutes(p)} min read</div>
+        <a class="t" href={`/paper/${p.slug}`}>{p.title}</a>
+        <p>{p.summary.tldr}</p>
+        <div class="chips">
+          <span class="chip diff">{p.difficulty_level}</span>
+          {p.is_preprint && <span class="chip">preprint</span>}
+        </div>
+        <ReadingStatus slug={p.slug} compact={true} />
+      </article>
+    ))}
+  </div>
+</Base>

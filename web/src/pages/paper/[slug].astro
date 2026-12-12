@@ -72,27 +72,46 @@ const jsonLd = {
   <div id="progress"></div>
 
   <div class="detail">
-    <article>
-      <div class="chips" style="margin-bottom:12px;">
-        <span class="chip tag" style={`--chip-accent:${accentVar(paper.tag_accent)}`}>{tagLabel(tag)}</span>
+    <article data-pagefind-body>
+      <div class="chips" style="margin-bottom:12px;" data-pagefind-ignore>
+        <a class="chip tag" href={`/topic/${tag}`} style={`--chip-accent:${accentVar(paper.tag_accent)}`}>{tagLabel(tag)}</a>
         <span class="chip diff">{paper.difficulty_level}</span>
       </div>
 
       <h1>{paper.title}</h1>
-      <div class="byline">{(paper.authors ?? []).join(', ')}</div>
-      <div class="byline">{paper.venue} · {formatDate(paper.publication_date)} · {readingMinutes(paper)} min read</div>
+      <!-- Bylines are left out of the search index here so result snippets show
+           summary text; authors and venue are indexed at the end instead. -->
+      <div class="byline" data-pagefind-ignore>{(paper.authors ?? []).join(', ')}</div>
+      <div class="byline" data-pagefind-ignore>{paper.venue} · {formatDate(paper.publication_date)} · {readingMinutes(paper)} min read</div>
 
       <div class="summary">
         {SUMMARY_SECTIONS.map((s) => (
-          <section class={s.key}>
-            <h2>{s.label}</h2>
-            <p>{paper.summary[s.key]}</p>
-          </section>
+          <>
+            <section class={s.key}>
+              <h2 data-pagefind-ignore>{s.label}</h2>
+              <p>{paper.summary[s.key]}</p>
+            </section>
+            {s.key === 'tldr' && paper.key_terms && paper.key_terms.length > 0 && (
+              <section class="key-terms" aria-labelledby="kt-h">
+                <h2 id="kt-h" data-pagefind-ignore>Key terms</h2>
+                <dl>
+                  {paper.key_terms.map((k) => (
+                    <div class="kt">
+                      <dt>{k.term}</dt>
+                      <dd>{k.definition}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+          </>
         ))}
       </div>
 
+      <p class="search-only" hidden>Authors: {(paper.authors ?? []).join(', ')}. {paper.venue}.</p>
+
       {authEnabled && (
-        <div class="fb" id="fb" data-slug={paper.slug}>
+        <div class="fb" id="fb" data-slug={paper.slug} data-pagefind-ignore>
           <div class="fb-row" id="fb-ask">
             <span class="fb-q">Was this summary accurate?</span>
             <div class="fb-btns">
@@ -110,7 +129,7 @@ const jsonLd = {
       )}
 
       {hostedPdf && (
-        <section class="pdf-section">
+        <section class="pdf-section" data-pagefind-ignore>
           <h2 class="pdf-head">Full paper</h2>
           <object class="pdf-frame" data={hostedPdf} type="application/pdf">
             <p>Your browser can’t display PDFs inline. <a href={hostedPdf}>Download the PDF</a> instead.</p>
@@ -180,7 +199,7 @@ const jsonLd = {
       <div class="related-head">
         <h2>More on {tagLabel(tag)}</h2>
         {sameTopicCount > 3 && (
-          <a href={`/library?topic=${encodeURIComponent(tag)}`}>All {sameTopicCount + 1} papers →</a>
+          <a href={`/topic/${tag}`}>All {sameTopicCount + 1} papers →</a>
         )}
       </div>
       <div class="related-grid">

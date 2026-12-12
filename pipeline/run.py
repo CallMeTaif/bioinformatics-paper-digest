@@ -19,7 +19,7 @@ from . import config
 from .sources.discovery import discover_all
 from .sources.fulltext import resolve_fulltext
 from .sources.crossref import enrich_license
-from .llm import get_summarizer, get_verifier, get_prescreener
+from .llm import get_summarizer, get_verifier, get_prescreener, get_keyterms
 from .publish import build_record, save_records, posted_keys, host_pdf
 from .publish.record import slugify
 
@@ -239,6 +239,7 @@ def run(*, limit: int, pool_per_term: int, mailto: str) -> int:
     # 4) summarize -> verify -> gate (one failure/timeout must not sink the batch)
     summarizer = get_summarizer()
     verifier = get_verifier()
+    keyterms = get_keyterms()
     print(f"[summarize] provider: {summarizer.name}:{summarizer.model}", flush=True)
     print(f"[verify]    provider: {verifier.name}:{verifier.model} "
           f"(threshold {config.VERIFY_THRESHOLD})", flush=True)
@@ -266,6 +267,15 @@ def run(*, limit: int, pool_per_term: int, mailto: str) -> int:
             verdict = Verdict(verdict="flag", notes=f"verify error: {type(e).__name__}",
                               provider=verifier.name, model=verifier.model)
         rec = build_record(paper, summary, verdict, verify_threshold=config.VERIFY_THRESHOLD)
+        # Key terms only for papers that will be published. Optional: a failure here
+        # never blocks publishing — the paper just shows no "Key terms" box.
+        if rec["status"] == "published":
+            try:
+                rec["key_terms"] = keyterms.extract(title=paper.title, text=text)
+                print(f"    key terms: {len(rec['key_terms'])}", flush=True)
+            except Exception as e:  # noqa: BLE001
+                rec["key_terms"] = []
+                print(f"    key terms skipped ({type(e).__name__}: {str(e)[:80]})", flush=True)
         records.append(rec)
         if rec["status"] == "published":
             n_pub += 1

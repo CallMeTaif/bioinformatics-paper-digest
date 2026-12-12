@@ -41,6 +41,7 @@ export interface Paper {
   verifier_unsupported_claims?: string[] | null;
   status: string;
   date_posted?: string;
+  key_terms?: { term: string; definition: string }[];
 }
 
 // True only when a real (non-mock) verifier checked this summary.
@@ -109,6 +110,52 @@ const TAG_LABELS: Record<string, string> = {
 };
 export function tagLabel(tag: string): string {
   return TAG_LABELS[tag] ?? tag.replace(/-/g, ' ');
+}
+
+// Display title for a topic page: the label with its first letter capitalized.
+export function topicTitle(tag: string): string {
+  const l = tagLabel(tag);
+  return l.charAt(0).toUpperCase() + l.slice(1);
+}
+
+// One-line intro for each topic page.
+export const TOPIC_INTROS: Record<string, string> = {
+  'single-cell':
+    'Measuring genes, chromatin and proteins one cell at a time — atlases, cell states and the methods that make sense of millions of cells.',
+  transcriptomics:
+    'Which genes are switched on, where and when: RNA-seq, expression analysis and the regulation of gene activity.',
+  proteomics:
+    'Proteins at scale — structure prediction, mass spectrometry and how proteins fold, interact and function.',
+  genomics:
+    'Reading and interpreting whole genomes: assembly, variant calling, benchmarks and population-scale sequencing.',
+  phylogenetics:
+    'Reconstructing evolutionary relationships — tree inference, models of molecular evolution and the software behind them.',
+  metagenomics:
+    'Microbial communities sequenced straight from the environment or the body — microbiomes, symbionts and their genomes.',
+  epigenomics:
+    'Chemical marks that shape gene activity without changing DNA — methylation, chromatin accessibility and their measurement.',
+  'ml-in-bio':
+    'Machine learning and AI applied to biology — language models, deep learning and the questions of how far they can be trusted.',
+  'systems-biology':
+    'Biology as networks and systems — interactions, pathways, models and the tools for analysing them.',
+  'clinical-informatics':
+    'Computation in medicine — health records, clinical data, diagnostics and the biases that come with them.',
+  'drug-discovery':
+    'Finding and designing new treatments with computation — target discovery, screening and network pharmacology.',
+  bioinformatics:
+    'Methods, software and data infrastructure that cut across biology — the tools the rest of the field is built on.',
+};
+
+// Topics that currently have at least one published paper, most papers first.
+export function topicsWithPapers(): { tag: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const p of allPapers()) {
+    const t = p.subfield_tags?.[0] ?? 'bioinformatics';
+    counts.set(t, (counts.get(t) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count || tagLabel(a.tag).localeCompare(tagLabel(b.tag)));
 }
 
 // Nucleotide accent -> CSS var (see global.css)

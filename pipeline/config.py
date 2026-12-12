@@ -48,6 +48,10 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 PRESCREEN_PROVIDER = os.getenv("PRESCREEN_PROVIDER", "google")
 PRESCREEN_MODEL = os.getenv("PRESCREEN_MODEL", "gemini-flash-latest")
 
+# --- key terms (3–5 jargon terms + plain definitions per paper; cheap model) ---
+KEYTERMS_ENABLED = os.getenv("KEYTERMS_ENABLED", "true").strip().lower() in {"1", "true", "yes", "on"}
+KEYTERMS_MODEL = os.getenv("KEYTERMS_MODEL", "gemini-flash-latest")
+
 # --- verifier (Phase 2) ---
 VERIFIER_PROVIDER = os.getenv("VERIFIER_PROVIDER", "anthropic")
 VERIFIER_MODEL = os.getenv("VERIFIER_MODEL", "claude-opus-4-8")

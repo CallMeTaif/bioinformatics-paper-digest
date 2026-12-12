@@ -12,6 +12,7 @@ from .base import Summarizer
 from .mock import MockSummarizer, MockVerifier
 from .verify import Verifier
 from .prescreen import Prescreener, MockPrescreener
+from .keyterms import KeyTermExtractor, MockKeyTerms
 
 
 def get_summarizer(*, force_real: bool = False) -> Summarizer:
@@ -68,3 +69,12 @@ def get_prescreener(*, force_real: bool = False) -> Prescreener:
         return GeminiPrescreener(api_key=config.GEMINI_API_KEY, model=config.PRESCREEN_MODEL)
 
     return MockPrescreener()
+
+
+def get_keyterms(*, force_real: bool = False) -> KeyTermExtractor:
+    """Key-terms extractor (Gemini, cheap model). Mock (no terms) on DRY_RUN,
+    when disabled, or without a key — key terms are optional, never blocking."""
+    if not config.KEYTERMS_ENABLED or (config.DRY_RUN and not force_real) or not config.GEMINI_API_KEY:
+        return MockKeyTerms()
+    from .keyterms import GeminiKeyTerms
+    return GeminiKeyTerms(api_key=config.GEMINI_API_KEY, model=config.KEYTERMS_MODEL)

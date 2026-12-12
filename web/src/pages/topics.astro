@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { allPapers, topicsWithPapers, topicTitle, TOPIC_INTROS, accentVar } from '../lib/papers';
+
+const papers = allPapers();
+const topics = topicsWithPapers().map((t) => ({
+  ...t,
+  accent: accentVar(papers.find((p) => (p.subfield_tags?.[0] ?? 'bioinformatics') === t.tag)?.tag_accent ?? null),
+}));
+---
+<Base title="Topics — BioRead" description="Browse BioRead's plain-language summaries of new bioinformatics research by topic.">
+  <section class="hero" style="padding:40px 0 12px;">
+    <h1>Topics</h1>
+    <p>Every subject BioRead covers, with its papers gathered on one page.</p>
+  </section>
+  <div class="basepair-divider" role="presentation"></div>
+
+  <div class="topics-grid">
+    {topics.map((t) => (
+      <a class="topic-tile" href={`/topic/${t.tag}`} style={`--acc:${t.accent}`}>
+        <span class="tt-head">
+          <span class="tt-name">{topicTitle(t.tag)}</span>
+          <span class="tt-count">{t.count}</span>
+        </span>
+        <span class="tt-intro">{TOPIC_INTROS[t.tag] ?? ''}</span>
+      </a>
+    ))}
+  </div>
+</Base>

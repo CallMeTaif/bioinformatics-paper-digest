@@ -44,7 +44,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract and framework with no fabricated facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-12-12T01:13:59.784846+00:00"
+    "date_posted": "2026-12-12T01:13:59.784846+00:00",
+    "key_terms": [
+      {
+        "term": "single-cell transcriptomics",
+        "definition": "A laboratory technique used to measure the gene expression profiles of individual cells within a tissue or sample."
+      },
+      {
+        "term": "computational clusters",
+        "definition": "Groups of data points, such as cells, mathematically grouped together based on similarities in their measured characteristics."
+      },
+      {
+        "term": "pathway enrichment",
+        "definition": "A statistical method used to identify whether predefined sets of genes associated with biological functions are overrepresented in experimental data."
+      },
+      {
+        "term": "orthogonal validation",
+        "definition": "The process of confirming scientific findings using an independent, complementary experimental method or assay."
+      }
+    ]
   },
   {
     "slug": "a-scalable-method-for-validated-data-extraction-from-electro-3fce80",
@@ -106,7 +124,25 @@
     "verifier_notes": "All specific facts and numbers in the summary match the paper; the cohort sizes (3,493 and 2,320) are accurately drawn from the text.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-12-11T18:47:24.942217+00:00"
+    "date_posted": "2026-12-11T18:47:24.942217+00:00",
+    "key_terms": [
+      {
+        "term": "Named Entity Recognition",
+        "definition": "An automated language processing technique that identifies and classifies specific terms, such as medical conditions or drugs, within text."
+      },
+      {
+        "term": "Relation Extraction",
+        "definition": "A computational method for detecting and classifying meaningful semantic connections between different entities identified within text."
+      },
+      {
+        "term": "Fast Healthcare Interoperability Resources",
+        "definition": "A standardized framework and set of rules designed to facilitate the electronic sharing of healthcare data across different systems."
+      },
+      {
+        "term": "lines of therapy",
+        "definition": "A sequential course of medical treatments given to a cancer patient, changing when a disease progresses or treatment fails."
+      }
+    ]
   },
   {
     "slug": "augmenting-electronic-health-records-for-adverse-event-detec-a73e07",
@@ -156,7 +192,29 @@
     "verifier_notes": "The summary accurately reflects all key claims, methods, and findings stated in the paper's abstract.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-12-09T10:40:00+00:00"
+    "date_posted": "2026-12-09T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "Adverse events",
+        "definition": "Harmful, unintended, or negative medical occurrences resulting from clinical interventions or treatments rather than the patient's underlying condition."
+      },
+      {
+        "term": "electronic health records",
+        "definition": "Digital versions of patient charts containing systematically collected medical history, demographics, diagnoses, medications, and laboratory data across healthcare settings."
+      },
+      {
+        "term": "class imbalance",
+        "definition": "A dataset condition where one category of interest occurs far less frequently than other categories, making accurate prediction challenging."
+      },
+      {
+        "term": "data augmentation",
+        "definition": "A machine-learning technique that artificially generates new, modified training examples to expand limited datasets and improve model performance."
+      },
+      {
+        "term": "F1 scores",
+        "definition": "A statistical metric that balances precision and recall to evaluate how accurately a predictive model detects target events."
+      }
+    ]
   },
   {
     "slug": "phylogenetic-measures-of-the-core-microbiome-d5ae71",
@@ -203,7 +261,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract with no fabricated facts or contradictions.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-12-07T10:40:00+00:00"
+    "date_posted": "2026-12-07T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "core microbiome",
+        "definition": "The set of microbes, genes, or functional traits consistently shared across samples from a specific environment or host population."
+      },
+      {
+        "term": "phylogeny",
+        "definition": "An evolutionary diagram or tree representing the ancestral relationships and divergences among different biological species or groups."
+      },
+      {
+        "term": "taxonomic rank",
+        "definition": "A standardized level in a biological classification hierarchy, such as species, genus, family, order, class, or phylum."
+      },
+      {
+        "term": "strain variation",
+        "definition": "Genetic diversity and physiological differences observed among individual subtypes belonging to the same microbial species."
+      }
+    ]
   },
   {
     "slug": "regularizing-and-normalizing-dags-and-phylogenetic-networks-771b01",
@@ -251,7 +327,25 @@
     "verifier_notes": "The summary accurately reflects the paper's framework, theorems (3.5, 3.14, 4.6), and conclusions without introducing fabricated facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-12-04T10:40:00+00:00"
+    "date_posted": "2026-12-04T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "Phylogenetic networks",
+        "definition": "Graph models showing evolutionary relationships among species, including complex events like gene exchange or hybridization that cannot be depicted by simple trees."
+      },
+      {
+        "term": "directed acyclic graphs",
+        "definition": "Mathematical network structures where connections have a specific direction and contain no closed loops, preventing paths from looping back to a starting point."
+      },
+      {
+        "term": "least common ancestors",
+        "definition": "The most recent or deepest shared ancestral nodes in a graph from which a specified group of descendant nodes originates."
+      },
+      {
+        "term": "Hasse diagram",
+        "definition": "A visual representation of a partially ordered mathematical set that shows hierarchical relationships while omitting redundant transitive connections."
+      }
+    ]
   },
   {
     "slug": "rescue-an-end-to-end-multi-agent-llm-system-for-proactive-ra-40b165",
@@ -304,7 +398,25 @@
     "verifier_notes": "All key figures (175,842 patients, 50,361 training, 12,591 holdout, AUC 0.808, 7.4-fold, 26.5% vs 3.6%, 12/15=80%, 14,000 ICD codes) match the paper accurately.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-12-02T10:40:00+00:00"
+    "date_posted": "2026-12-02T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "exome or genome sequencing",
+        "definition": "Comprehensive laboratory tests that analyze vast sections or all of a patient's DNA to identify genetic causes of disease."
+      },
+      {
+        "term": "electronic health record",
+        "definition": "A digital version of a patient's medical history, diagnoses, treatments, and clinical notes maintained across healthcare visits."
+      },
+      {
+        "term": "positive-unlabeled",
+        "definition": "A machine learning approach where models are trained using only known positive cases and unlabeled data, without confirmed negative cases."
+      },
+      {
+        "term": "Phecodes",
+        "definition": "A standardized system that groups billing codes into distinct clinical phenotypes and diseases for biomedical research."
+      }
+    ]
   },
   {
     "slug": "maternal-immune-activation-disrupts-epigenomic-and-functiona-133717",
@@ -362,7 +474,25 @@
     "verifier_notes": "All specific facts, numbers, and findings in the summary are supported by the paper; Shank3 is listed among P0 DEGs and all counts and voltages match.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-30T10:40:00+00:00"
+    "date_posted": "2026-11-30T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "maternal immune activation",
+        "definition": "A surge in a mother's immune response during pregnancy, often studied for its effects on fetal brain development."
+      },
+      {
+        "term": "Poly(I:C)",
+        "definition": "A synthetic molecule that mimics a viral infection to trigger an immune response in scientific studies."
+      },
+      {
+        "term": "DNA methylation",
+        "definition": "A biological process where chemical tags attach to DNA, altering gene activity without changing the underlying genetic code."
+      },
+      {
+        "term": "whole-cell patch-clamp recordings",
+        "definition": "A laboratory technique used to measure electrical currents and voltage changes across the membranes of individual cells."
+      }
+    ]
   },
   {
     "slug": "a-hybrid-quantum-ai-framework-for-protein-structure-predicti-e1b133",
@@ -416,7 +546,25 @@
     "verifier_notes": "All summary claims are faithfully supported by the paper, including RMSD, qubit count, fragment details, and comparisons.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-27T10:40:00+00:00"
+    "date_posted": "2026-11-27T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "Variational Quantum Eigensolver (VQE)",
+        "definition": "A hybrid quantum-classical algorithm used to find the lowest energy state, or ground state, of a molecular system."
+      },
+      {
+        "term": "Root Mean Square Deviation (RMSD)",
+        "definition": "A standard metric measuring the average spatial distance between the atoms of two superimposed protein structural models."
+      },
+      {
+        "term": "dihedral angles",
+        "definition": "Geometric angles describing the rotation around chemical bonds in a protein backbone, determining its three-dimensional fold."
+      },
+      {
+        "term": "conformations",
+        "definition": "The distinct spatial or three-dimensional structural arrangements that a flexible molecule, such as a protein, can adopt."
+      }
+    ]
   },
   {
     "slug": "benchhub-enables-an-inclusive-and-transparent-ecosystem-for--163c30",
@@ -468,7 +616,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract with no fabricated facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-25T10:40:00+00:00"
+    "date_posted": "2026-11-25T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "benchmarking",
+        "definition": "The standardized process of testing and comparing the performance, accuracy, and efficiency of different computational methods or algorithms."
+      },
+      {
+        "term": "ground truth",
+        "definition": "An empirically verified, known correct standard used to test and validate the accuracy of computational predictions or models."
+      },
+      {
+        "term": "performance metrics",
+        "definition": "Quantitative measurements used to objectively assess and compare how well computational algorithms or models perform a specific task."
+      },
+      {
+        "term": "computational biology",
+        "definition": "A scientific field that uses computers, algorithms, and statistical models to analyze and interpret complex biological data."
+      }
+    ]
   },
   {
     "slug": "combined-abiotic-stress-rewires-dna-methylation-to-modulate--bef809",
@@ -520,7 +686,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract with no fabricated facts or contradictions.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-23T10:40:00+00:00"
+    "date_posted": "2026-11-23T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "DNA methylation",
+        "definition": "A chemical modification to DNA that can regulate gene activity and expression without altering the underlying genetic sequence."
+      },
+      {
+        "term": "Whole Genome Bisulfite Sequencing",
+        "definition": "A laboratory method used to detect and map chemical methylation marks across an organism's entire genome at single-base resolution."
+      },
+      {
+        "term": "chromatin accessibility",
+        "definition": "The degree to which packaged DNA is physically open, allowing regulatory proteins to reach and interact with genes."
+      },
+      {
+        "term": "transposable elements",
+        "definition": "Mobile DNA sequences, sometimes called jumping genes, that can move or copy themselves to different positions within a genome."
+      }
+    ]
   },
   {
     "slug": "the-nerdd-microservices-platform-for-deploying-machine-learn-1978e6",
@@ -568,7 +752,29 @@
     "verifier_notes": "The summary accurately reflects all claims in the abstract with no invented facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-20T10:40:00+00:00"
+    "date_posted": "2026-11-20T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "cheminformatics",
+        "definition": "The use of computational and informational techniques to solve chemical problems, especially in drug discovery and molecular design."
+      },
+      {
+        "term": "in silico",
+        "definition": "Biological or chemical research conducted via computer simulation or computational modeling rather than in laboratory experiments."
+      },
+      {
+        "term": "microservices platform",
+        "definition": "A software architecture framework that organizes an application as a collection of small, independently deployable, and loosely coupled services."
+      },
+      {
+        "term": "molecular property prediction",
+        "definition": "Using computational models to estimate chemical or biological characteristics of a molecule, such as toxicity or binding affinity."
+      },
+      {
+        "term": "molecular generation",
+        "definition": "The computational design or automated creation of new molecular structures with desired chemical or therapeutic properties."
+      }
+    ]
   },
   {
     "slug": "cerebra-a-computationally-efficient-framework-for-accurate-p-835f0c",
@@ -618,7 +824,25 @@
     "verifier_notes": "The summary accurately reflects the paper's claims about Cerebra, PSA, CAMEO 2025 evaluation, and de novo design.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-18T10:40:00+00:00"
+    "date_posted": "2026-11-18T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "protein structure prediction",
+        "definition": "A computational method to determine the three-dimensional shape of a protein from its amino acid sequence."
+      },
+      {
+        "term": "atomic coordinates",
+        "definition": "Numerical values specifying the precise positions of atoms within a three-dimensional molecular structure."
+      },
+      {
+        "term": "attention mechanism",
+        "definition": "A machine learning technique that enables a model to focus dynamically on the most relevant parts of input data."
+      },
+      {
+        "term": "de novo protein backbone design",
+        "definition": "The creation of entirely new protein structural frameworks from scratch, rather than copying naturally occurring proteins."
+      }
+    ]
   },
   {
     "slug": "lifespan-single-cell-transcriptomic-atlas-of-the-human-prefr-fe4f7a",
@@ -731,7 +955,25 @@
     "verifier_notes": "The summary accurately reflects the paper's claims and appropriately notes unspecified details.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-16T10:40:00+00:00"
+    "date_posted": "2026-11-16T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "dorsolateral prefrontal cortex",
+        "definition": "A brain region in the frontal lobe critical for higher cognitive processes such as working memory, decision-making, and executive control."
+      },
+      {
+        "term": "single-nucleus transcriptomic atlas",
+        "definition": "A comprehensive map that measures and catalogs gene expression profiles within individual cell nuclei from a specific tissue."
+      },
+      {
+        "term": "glial",
+        "definition": "Relating to non-neuronal brain cells that protect, support, and maintain the environment for neurons."
+      },
+      {
+        "term": "cortical layers",
+        "definition": "Distinct, organized horizontal sheets of cells forming the outer grey matter layer of the brain."
+      }
+    ]
   },
   {
     "slug": "inherent-bias-in-electronic-health-records-a-scoping-review--b14307",
@@ -783,7 +1025,25 @@
     "verifier_notes": "The summary accurately reflects the paper's objectives, methods, taxonomy, findings, and conclusions without introducing hallucinated facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-13T10:40:00+00:00"
+    "date_posted": "2026-11-13T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "Electronic Health Records",
+        "definition": "Digital versions of patients' paper medical charts containing real-time medical histories, diagnoses, treatments, and test results across healthcare settings."
+      },
+      {
+        "term": "scoping review",
+        "definition": "A method of synthesizing research evidence that broadly maps the existing literature, concepts, and gaps on a specific topic."
+      },
+      {
+        "term": "PRISMA",
+        "definition": "Standardized, evidence-based reporting guidelines and workflow steps used to conduct and document systematic or scoping literature reviews."
+      },
+      {
+        "term": "referral and admission bias",
+        "definition": "A systematic error occurring when the probability of a patient being referred or admitted to a healthcare facility skews sample data."
+      }
+    ]
   },
   {
     "slug": "context-dependent-protein-structure-prediction-analysis-and--a518c8",
@@ -830,7 +1090,25 @@
     "verifier_notes": "All specific facts, numbers, and findings in the summary are supported by the paper text.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-11T10:40:00+00:00"
+    "date_posted": "2026-11-11T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "structural biology",
+        "definition": "A scientific discipline focused on determining and analyzing the three-dimensional shapes and physical architectures of biological molecules like proteins."
+      },
+      {
+        "term": "stoichiometry",
+        "definition": "The exact numerical proportions and counts of individual protein subunits that assemble to form a functional macromolecular complex."
+      },
+      {
+        "term": "conformational changes",
+        "definition": "Alterations in the three-dimensional shape or structure of a protein molecule, often occurring upon interaction with other molecules."
+      },
+      {
+        "term": "protein-protein interactions (PPIs)",
+        "definition": "Physical contact points and binding connections formed between two or more protein molecules to perform cellular activities."
+      }
+    ]
   },
   {
     "slug": "time-of-day-dependent-effectiveness-of-anti-ige-therapy-in-a-6c2b2e",
@@ -882,7 +1160,25 @@
     "verifier_notes": "The summary accurately reflects the paper's methods, numbers, and findings, including the mouse Muc5ac/ZT details which are consistent with the text.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-09T10:40:00+00:00"
+    "date_posted": "2026-11-09T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "omalizumab",
+        "definition": "A lab-engineered antibody drug used to treat severe allergic asthma by neutralizing allergy-triggering immunoglobulin E antibodies."
+      },
+      {
+        "term": "biologics",
+        "definition": "Complex medications produced from living organisms that target specific molecules or pathways involved in diseases like asthma."
+      },
+      {
+        "term": "airway hyperresponsiveness",
+        "definition": "An exaggerated narrowing of the lung's airways in response to triggers like allergens, cold air, or exercise."
+      },
+      {
+        "term": "chronotherapy",
+        "definition": "The strategic timing of medical treatments to align with the body's natural 24-hour internal clock to maximize effectiveness."
+      }
+    ]
   },
   {
     "slug": "timing-the-target-exploring-the-circadian-transcriptome-of-b-6553ca",
@@ -931,7 +1227,25 @@
     "verifier_notes": "All key figures and findings (23/34 genes, 68%, IL5RA ~8AM, IL4R near midnight, FcεRI, R≥80% for 21 genes, 453 samples) match the paper accurately.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-06T10:40:00+00:00"
+    "date_posted": "2026-11-06T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "biologics",
+        "definition": "Medications produced from living organisms, such as antibodies, that target specific components of the immune system to treat disease."
+      },
+      {
+        "term": "clock genes",
+        "definition": "A group of genes that direct the body's internal biological clock, regulating the timing of daily physiological cycles."
+      },
+      {
+        "term": "transcriptomics",
+        "definition": "The comprehensive study of all RNA molecules expressed by cells or tissues to measure which genes are active."
+      },
+      {
+        "term": "chronotherapy",
+        "definition": "The practice of coordinating medication timing with the body's natural 24-hour biological rhythms to improve treatment effectiveness and reduce side effects."
+      }
+    ]
   },
   {
     "slug": "pretrained-spectrum-representations-for-diverse-tandem-mass--0873b8",
@@ -984,7 +1298,25 @@
     "verifier_notes": "The summary accurately reflects the paper's framework, methods, tasks, and findings without introducing contradicted facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-04T15:59:01.947853+00:00"
+    "date_posted": "2026-11-04T15:59:01.947853+00:00",
+    "key_terms": [
+      {
+        "term": "tandem mass spectrometry",
+        "definition": "An analytical technique that breaks molecules into fragments and measures their mass-to-charge ratios to identify their chemical structure."
+      },
+      {
+        "term": "proteomics",
+        "definition": "The large-scale study of the complete set of proteins produced, modified, and functioning within an organism or biological system."
+      },
+      {
+        "term": "de novo sequencing",
+        "definition": "A technique for determining a peptide's amino acid sequence directly from its mass spectrum without relying on a reference protein database."
+      },
+      {
+        "term": "transfer learning",
+        "definition": "A machine learning technique where knowledge gained while training a model on one problem is applied to solve a different, related problem."
+      }
+    ]
   },
   {
     "slug": "integrative-taxonomy-using-traits-and-genomic-data-for-speci-dae9cd",
@@ -1034,7 +1366,29 @@
     "verifier_notes": "The summary accurately reflects the paper's claims about DeepID, its methods, findings, and empirical datasets with no fabricated facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-11-02T17:52:06.232573+00:00"
+    "date_posted": "2026-11-02T17:52:06.232573+00:00",
+    "key_terms": [
+      {
+        "term": "species delimitation",
+        "definition": "The scientific process of identifying and defining boundaries between distinct biological species based on various lines of evidence."
+      },
+      {
+        "term": "integrative taxonomy",
+        "definition": "A framework for classifying organisms that combines multiple lines of evidence, such as genetics, physical traits, and geographic distribution."
+      },
+      {
+        "term": "gene flow",
+        "definition": "The transfer of genetic material between different populations of organisms through interbreeding."
+      },
+      {
+        "term": "single nucleotide polymorphisms",
+        "definition": "Variations occurring at a single specific position in a DNA sequence among individuals of the same species."
+      },
+      {
+        "term": "convolutional neural networks",
+        "definition": "Deep learning algorithms designed to automatically learn and recognize complex patterns from structured input data."
+      }
+    ]
   },
   {
     "slug": "plant-microbe-networks-under-climate-change-molecular-mechan-fb33c7",
@@ -1081,7 +1435,25 @@
     "verifier_notes": "All specific numbers and claims in the summary (56%, 61%, 70% vs 28%, 22% vs 45%, 800 SynCom combinations, <10% viable cell recovery, >40% failure rate, host DNA contamination) are directly supported by the paper text.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-30T14:52:26.632533+00:00"
+    "date_posted": "2026-10-30T14:52:26.632533+00:00",
+    "key_terms": [
+      {
+        "term": "plant growth-promoting rhizobacteria",
+        "definition": "Soil bacteria that inhabit plant roots and enhance plant growth, nutrient uptake, and resistance to environmental stresses."
+      },
+      {
+        "term": "synthetic microbial communities",
+        "definition": "Artificially assembled mixtures of selected microbial strains designed to mimic natural community functions or confer specific benefits to hosts."
+      },
+      {
+        "term": "bioinoculants",
+        "definition": "Agricultural formulations containing living beneficial microorganisms applied to soil or seeds to stimulate plant growth and health."
+      },
+      {
+        "term": "Multi-omics",
+        "definition": "A research approach that integrates data across multiple molecular levels, such as genomes, transcripts, proteins, and metabolites."
+      }
+    ]
   },
   {
     "slug": "treeflow-probabilistic-modeling-and-automatic-differentiatio-943a2c",
@@ -1133,7 +1505,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract claims without introducing unsupported facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-28T14:53:48.516059+00:00"
+    "date_posted": "2026-10-28T14:53:48.516059+00:00",
+    "key_terms": [
+      {
+        "term": "phylogenetics",
+        "definition": "The scientific study of evolutionary relationships and history among biological entities such as species or genes."
+      },
+      {
+        "term": "phylogenetic tree",
+        "definition": "A branching diagram showing the evolutionary relationships and ancestral connections among different species, organisms, or genetic sequences."
+      },
+      {
+        "term": "automatic differentiation",
+        "definition": "A computational technique for automatically and accurately calculating mathematical derivatives of functions defined by computer programs."
+      },
+      {
+        "term": "tree topology",
+        "definition": "The specific branching pattern and structural arrangement of an evolutionary tree, showing how different lineages are related."
+      }
+    ]
   },
   {
     "slug": "vista-a-classifier-for-metagenomic-subspecies-and-community--f96490",
@@ -1183,7 +1573,25 @@
     "verifier_notes": "All specific facts, numbers, methods, and findings in the summary are accurately supported by the paper.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-26T14:53:45.323542+00:00"
+    "date_posted": "2026-10-26T14:53:45.323542+00:00",
+    "key_terms": [
+      {
+        "term": "vaginal microbiome",
+        "definition": "The community of microorganisms, including bacteria and fungi, that naturally inhabit the vaginal tract."
+      },
+      {
+        "term": "metataxonomic sequencing",
+        "definition": "A method that sequences specific genetic marker regions to identify and profile the microbial groups present in a sample."
+      },
+      {
+        "term": "community state types",
+        "definition": "Discrete categories used to classify microbial communities based on which bacterial species dominate the overall population."
+      },
+      {
+        "term": "metagenomic subspecies",
+        "definition": "Genetically distinct lineages or strains within a single bacterial species identified directly from sequencing total community DNA."
+      }
+    ]
   },
   {
     "slug": "the-evaluation-crisis-in-artificial-intelligence-driven-comp-eba816",
@@ -1233,7 +1641,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract, including VALID's five principles, the four pitfalls, and the doppelgänger effect.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-23T13:09:57.959602+00:00"
+    "date_posted": "2026-10-23T13:09:57.959602+00:00",
+    "key_terms": [
+      {
+        "term": "computational biology",
+        "definition": "An interdisciplinary field that uses computer algorithms, data analysis, and mathematical models to study and understand biological systems."
+      },
+      {
+        "term": "hidden confounders",
+        "definition": "Unmeasured or overlooked variables that secretly distort the relationship between inputs and outputs, leading to false or misleading conclusions."
+      },
+      {
+        "term": "doppelgänger effect",
+        "definition": "An evaluation flaw where test data closely mirrors training data, making an algorithm appear misleadingly accurate on new samples."
+      },
+      {
+        "term": "interpretability",
+        "definition": "The degree to which a human can understand, explain, and trace the internal reasoning behind an algorithm's predictions."
+      }
+    ]
   },
   {
     "slug": "the-challenges-of-single-cell-transcriptomics-on-difficult-h-c0e548",
@@ -1284,7 +1710,25 @@
     "verifier_notes": "All specific facts, numbers, and findings in the summary are supported by the paper; the 57% capture, 0.95 Pearson, 477-gene Xenium panel, and gestational weeks all match.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-21T13:28:43.644417+00:00"
+    "date_posted": "2026-10-21T13:28:43.644417+00:00",
+    "key_terms": [
+      {
+        "term": "single cell transcriptomics",
+        "definition": "A technique that measures gene expression activity in individual cells to reveal cellular diversity within a tissue."
+      },
+      {
+        "term": "RNase",
+        "definition": "An enzyme that breaks down RNA molecules, which can degrade genetic material during biological sample processing."
+      },
+      {
+        "term": "FFPE",
+        "definition": "A standard preservation method where tissue is treated with formalin and embedded in paraffin wax for long-term storage."
+      },
+      {
+        "term": "spatial transcriptomics",
+        "definition": "A method that maps gene expression while preserving the original physical locations of cells within a tissue section."
+      }
+    ]
   },
   {
     "slug": "camus-scalable-phylogenetic-network-estimation-cb65b4",
@@ -1331,7 +1775,25 @@
     "verifier_notes": "All key facts—species counts, runtimes, memory usage, accuracy comparisons, and dataset details—match the paper accurately.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-19T15:18:53.035138+00:00"
+    "date_posted": "2026-10-19T15:18:53.035138+00:00",
+    "key_terms": [
+      {
+        "term": "phylogenetic networks",
+        "definition": "Diagrams representing evolutionary histories that include events where lineages merge, such as gene transfer or hybridization, unlike strict branching trees."
+      },
+      {
+        "term": "horizontal gene transfer",
+        "definition": "The movement of genetic material between organisms other than through vertical inheritance from parent to offspring."
+      },
+      {
+        "term": "hybridization",
+        "definition": "The interbreeding between individuals of different species or distinct populations, producing offspring with mixed genetic ancestry."
+      },
+      {
+        "term": "quartet trees",
+        "definition": "Phylogenetic trees displaying the evolutionary branching relationships among exactly four distinct species or organisms."
+      }
+    ]
   },
   {
     "slug": "the-accuracy-of-electrostatic-interactions-captured-by-ai-pr-5fa88c",
@@ -1377,7 +1839,25 @@
     "verifier_notes": "The summary accurately reflects the paper's methods, findings, and conclusions without introducing contradicted or invented facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-16T13:03:32.538230+00:00"
+    "date_posted": "2026-10-16T13:03:32.538230+00:00",
+    "key_terms": [
+      {
+        "term": "ionizable residues",
+        "definition": "Amino acids that can gain or lose an electrical charge depending on the surrounding chemical environment."
+      },
+      {
+        "term": "nonpolar core",
+        "definition": "The water-repelling interior of a folded protein, tightly packed with uncharged amino acids away from water."
+      },
+      {
+        "term": "backbone RMSD",
+        "definition": "A mathematical measurement of the average distance between corresponding main-chain atoms of two superimposed protein structures."
+      },
+      {
+        "term": "molecular dynamics simulations",
+        "definition": "A computational method that models how atoms and molecules physically move and interact over time based on physics equations."
+      }
+    ]
   },
   {
     "slug": "foundation-model-enables-interpretable-open-and-error-tolera-23a949",
@@ -1427,7 +1907,25 @@
     "verifier_notes": "All specific numbers and methods in the summary match the paper; the chimpanzee figure of 1,717 at 1% FDR corresponds to yHydra gd, which is a defensible representation.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-14T13:21:11.904264+00:00"
+    "date_posted": "2026-10-14T13:21:11.904264+00:00",
+    "key_terms": [
+      {
+        "term": "Mass spectrometry-based proteomics",
+        "definition": "An analytical technique used to identify and quantify the complete set of proteins in a biological sample by measuring their masses."
+      },
+      {
+        "term": "post-translational modifications",
+        "definition": "Chemical alterations made to a protein after its synthesis that can change its structure, function, or localization."
+      },
+      {
+        "term": "proteoforms",
+        "definition": "All the different molecular variations of a protein arising from genetic mutations, alternative splicing, or chemical modifications."
+      },
+      {
+        "term": "false discovery rate",
+        "definition": "The expected proportion of incorrect identifications or false positives among all accepted positive results in a statistical test."
+      }
+    ]
   },
   {
     "slug": "genvarloader-an-accelerated-dataloader-for-applying-deep-lea-4f3817",
@@ -1480,7 +1978,25 @@
     "verifier_notes": "All claims in the summary are directly supported by the paper's abstract.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-12T17:25:42.603490+00:00"
+    "date_posted": "2026-10-12T17:25:42.603490+00:00",
+    "key_terms": [
+      {
+        "term": "genetic variants",
+        "definition": "Differences or alterations in DNA sequences among individuals within a population."
+      },
+      {
+        "term": "BCF",
+        "definition": "A compact, binary computer file format used for efficiently storing and querying genomic sequence variations."
+      },
+      {
+        "term": "FASTA",
+        "definition": "A standard text-based file format used to represent nucleotide or amino acid sequences using single-letter codes."
+      },
+      {
+        "term": "pyBigWig",
+        "definition": "A Python software library designed to quickly access and read continuous genomic data stored in BigWig files."
+      }
+    ]
   },
   {
     "slug": "contrastive-learning-on-multimodal-analysis-of-electronic-he-febd6b",
@@ -1530,7 +2046,25 @@
     "verifier_notes": "The summary accurately reflects the paper's claims, with only minor interpretive phrasing (e.g. 'strictly more effective') that is a defensible paraphrase of the abstract.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-09T15:00:11.399633+00:00"
+    "date_posted": "2026-10-09T15:00:11.399633+00:00",
+    "key_terms": [
+      {
+        "term": "contrastive learning",
+        "definition": "A machine learning technique that trains models to recognize similarities between related data pairs while distinguishing them from unrelated pairs."
+      },
+      {
+        "term": "singular value decomposition",
+        "definition": "A mathematical method that breaks down a complex matrix into simpler components to reveal fundamental patterns and reduce data dimensionality."
+      },
+      {
+        "term": "pointwise mutual information",
+        "definition": "A statistical measure calculating how much more often two specific features or events co-occur than would be expected by chance."
+      },
+      {
+        "term": "representation learning",
+        "definition": "A machine learning process that automatically extracts useful features and patterns from raw data to make them easier to analyze."
+      }
+    ]
   },
   {
     "slug": "advances-in-network-pharmacology-for-cancer-therapy-integrat-0e235c",
@@ -1576,7 +2110,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract with no fabricated facts, numbers, or methods.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-07T10:40:00+00:00"
+    "date_posted": "2026-10-07T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "Network pharmacology",
+        "definition": "A drug discovery approach that analyzes how treatments influence complex biological networks rather than focusing solely on single molecular targets."
+      },
+      {
+        "term": "tumor microenvironment",
+        "definition": "The surrounding normal cells, blood vessels, immune cells, and extracellular components that interact with and influence tumor growth."
+      },
+      {
+        "term": "multi-omics",
+        "definition": "An integrative biological analysis combining diverse molecular datasets, such as genomics, proteomics, and metabolomics, to study complex systems."
+      },
+      {
+        "term": "protein-protein interaction",
+        "definition": "The physical binding or contact between two or more proteins, which is essential for carrying out cellular signaling and functions."
+      }
+    ]
   },
   {
     "slug": "stochastic-phylogenetic-models-of-shape-0e9c7f",
@@ -1626,7 +2178,25 @@
     "verifier_notes": "The summary accurately reflects the paper's problem, methods, findings, and limitations without introducing hallucinated facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-05T16:50:32.743506+00:00"
+    "date_posted": "2026-10-05T16:50:32.743506+00:00",
+    "key_terms": [
+      {
+        "term": "stochastic character mapping",
+        "definition": "A statistical method used in evolutionary biology to reconstruct the history and timing of trait changes across a family tree."
+      },
+      {
+        "term": "spatial autocorrelation",
+        "definition": "A measure of the degree to which features or points situated close to each other resemble one another."
+      },
+      {
+        "term": "Metropolis-Hastings Markov Chain Monte Carlo",
+        "definition": "A statistical computer algorithm used to sample complex probability distributions to estimate unknown parameters in mathematical models."
+      },
+      {
+        "term": "landmarks",
+        "definition": "Distinct, biologically comparable anatomical coordinate points used to measure, analyze, and compare organism shapes quantitatively."
+      }
+    ]
   },
   {
     "slug": "sciphy-a-bayesian-phylogenetic-framework-using-sequential-ge-4655c6",
@@ -1677,7 +2247,25 @@
     "verifier_notes": "All specific facts, numbers, and findings in the summary are supported by the paper text.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-10-02T14:30:38.688123+00:00"
+    "date_posted": "2026-10-02T14:30:38.688123+00:00",
+    "key_terms": [
+      {
+        "term": "lineage tracing",
+        "definition": "A technique used to track the ancestry and family tree of individual cells and their descendants over time."
+      },
+      {
+        "term": "Bayesian phylogenetic",
+        "definition": "A statistical approach using probability to reconstruct evolutionary trees or cell lineages while accounting for uncertainty."
+      },
+      {
+        "term": "UPGMA",
+        "definition": "A classic, distance-based clustering algorithm used to generate hierarchical trees from genetic or biological similarities."
+      },
+      {
+        "term": "murine gastruloids",
+        "definition": "Three-dimensional clusters of mouse stem cells grown in the laboratory that mimic the early stages of mammalian embryonic development."
+      }
+    ]
   },
   {
     "slug": "human-body-single-cell-atlas-of-three-dimensional-genome-org-6b2261",
@@ -1751,7 +2339,25 @@
     "verifier_notes": "The summary accurately reflects all key facts, numbers, methods, and findings stated in the paper abstract.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-30T10:40:00+00:00"
+    "date_posted": "2026-09-30T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "DNA methylation",
+        "definition": "A chemical alteration where methyl groups attach to DNA molecules, typically regulating gene activity without altering the underlying genetic sequence."
+      },
+      {
+        "term": "chromatin structure",
+        "definition": "The physical 3D organization and packaging of DNA and proteins inside the cell nucleus, which influences gene accessibility."
+      },
+      {
+        "term": "multiomic profiling",
+        "definition": "A technique that simultaneously measures multiple biological layers, such as genomics and epigenomics, to understand cellular functions comprehensively."
+      },
+      {
+        "term": "gene regulation",
+        "definition": "The cellular processes that control the timing, location, and amount of specific genes turned on or off."
+      }
+    ]
   },
   {
     "slug": "an-ecg-biomarker-for-sudden-cardiac-death-discovered-with-de-f691f2",
@@ -1801,7 +2407,25 @@
     "verifier_notes": "All key figures and claims in the summary match the paper; the 86.1% figure is stated in the abstract, and other numbers are accurate.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-28T16:29:43.769571+00:00"
+    "date_posted": "2026-09-28T16:29:43.769571+00:00",
+    "key_terms": [
+      {
+        "term": "left ventricular ejection fraction (LVEF)",
+        "definition": "A measurement of the percentage of blood pumped out of the heart's main chamber with each contraction, used to evaluate cardiac function."
+      },
+      {
+        "term": "ventricular arrhythmias",
+        "definition": "Abnormal, rapid, or irregular heart rhythms originating in the lower heart chambers that can disrupt normal blood pumping and become life-threatening."
+      },
+      {
+        "term": "QRS complex",
+        "definition": "The central, prominent spike on an electrocardiogram tracing that represents the electrical impulse spreading through the heart's ventricles to trigger contraction."
+      },
+      {
+        "term": "Variational Autoencoder (VAE)",
+        "definition": "A type of artificial intelligence model designed to learn patterns in complex data and generate new, realistic synthetic examples."
+      }
+    ]
   },
   {
     "slug": "enabling-student-projects-in-computational-biology-with-the--853f46",
@@ -1849,7 +2473,25 @@
     "verifier_notes": "The summary accurately reflects all key facts, numbers, and findings in the paper abstract.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-25T13:17:55.808975+00:00"
+    "date_posted": "2026-09-25T13:17:55.808975+00:00",
+    "key_terms": [
+      {
+        "term": "Computational biology",
+        "definition": "A scientific field using computers, mathematical models, and algorithms to analyze and simulate complex biological systems and data."
+      },
+      {
+        "term": "MorpheusML",
+        "definition": "A specialized modeling language used to define and simulate multicellular systems within a specific computational biology framework."
+      },
+      {
+        "term": "computational modeling",
+        "definition": "The practice of using computer programs to simulate mathematical representations of complex real-world systems to study their behavior."
+      },
+      {
+        "term": "usability test",
+        "definition": "An evaluation method where users perform specific tasks with a tool to assess how intuitive, accessible, and user-friendly it is."
+      }
+    ]
   },
   {
     "slug": "improving-rna-secondary-structure-prediction-through-expande-eb68bc",
@@ -1902,7 +2544,25 @@
     "verifier_notes": "All key facts, numbers, and findings in the summary are supported by the paper text.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-24T21:38:12+00:00"
+    "date_posted": "2026-09-24T21:38:12+00:00",
+    "key_terms": [
+      {
+        "term": "RNA secondary structure",
+        "definition": "The two-dimensional pattern of base-pairing interactions formed between nucleotides within a single RNA molecule."
+      },
+      {
+        "term": "covariance models",
+        "definition": "Probabilistic models that describe both the sequence consensus and conserved secondary structure base-pairing interactions of an RNA family."
+      },
+      {
+        "term": "data leakage",
+        "definition": "A machine learning error where information from outside the training dataset improperly influences model learning, leading to overly optimistic evaluations."
+      },
+      {
+        "term": "canonical base pairs",
+        "definition": "The standard, most energetically stable nucleotide pairs in RNA, consisting of guanine-cytosine and adenine-uracil bonds."
+      }
+    ]
   },
   {
     "slug": "single-cell-atlas-of-transcriptomic-vulnerability-across-bra-02b235",
@@ -2014,7 +2674,25 @@
     "verifier_notes": "The summary accurately reflects the paper's methods, findings, and framing without introducing unsupported facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-23T10:40:00+00:00"
+    "date_posted": "2026-09-23T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "dorsolateral prefrontal cortex",
+        "definition": "A frontal brain region essential for high-level cognitive processes, including working memory, decision-making, and emotional regulation."
+      },
+      {
+        "term": "single-nucleus RNA sequencing",
+        "definition": "A laboratory technique that analyzes RNA molecules within individual cell nuclei to profile gene activity in distinct cell types."
+      },
+      {
+        "term": "transcriptomic",
+        "definition": "Relating to the study of all RNA transcripts in a cell or tissue, showing which genes are actively being expressed."
+      },
+      {
+        "term": "tauopathy",
+        "definition": "A class of neurodegenerative disorders characterized by the abnormal accumulation and aggregation of tau protein within the brain."
+      }
+    ]
   },
   {
     "slug": "efficient-differential-expression-analysis-of-large-scale-si-e19ebe",
@@ -2074,7 +2752,25 @@
     "verifier_notes": "All claims (1.4M nuclei, 150 cases, 149 controls, 299 total, methods, findings) align with the paper's abstract.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-21T10:40:00+00:00"
+    "date_posted": "2026-09-21T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "differential expression analysis",
+        "definition": "A statistical technique used to identify genes that show significant differences in activity between distinct experimental conditions or groups."
+      },
+      {
+        "term": "single-cell transcriptomics",
+        "definition": "A laboratory method that measures gene activity and RNA molecules inside individual cells to reveal cellular diversity."
+      },
+      {
+        "term": "pseudobulk",
+        "definition": "An approach that aggregates single-cell data from cells of the same type within an individual into a single summary profile."
+      },
+      {
+        "term": "linear mixed models",
+        "definition": "Statistical models that account for both overall population trends and random variations, such as differences between individual subjects."
+      }
+    ]
   },
   {
     "slug": "mapping-variants-in-thyroid-hormone-transporter-mct8-to-dise-a71984",
@@ -2219,7 +2915,25 @@
     "verifier_notes": "All key facts (AUCs, variant count, 400,000 cohort, 24/32 features, seven domains) match the paper accurately.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-18T10:40:00+00:00"
+    "date_posted": "2026-09-18T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "MCT8",
+        "definition": "A cellular membrane protein responsible for transporting thyroid hormones into tissues, playing a crucial role in brain development."
+      },
+      {
+        "term": "loss-of-function",
+        "definition": "A genetic mutation that reduces or completely abolishes the normal biological activity or production of a protein."
+      },
+      {
+        "term": "deep phenotyping",
+        "definition": "The precise, comprehensive analysis and recording of an individual's observable clinical, biochemical, and behavioral characteristics."
+      },
+      {
+        "term": "phenocopy",
+        "definition": "A condition or physical trait that closely mimics the characteristics of a specific genetic disorder but has a different underlying cause."
+      }
+    ]
   },
   {
     "slug": "genome-scale-perturb-seq-in-primary-human-cd4-t-cells-maps-c-acec58",
@@ -2277,7 +2991,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract with no invented or contradicted facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-16T10:40:00+00:00"
+    "date_posted": "2026-09-16T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "Gene regulatory networks",
+        "definition": "Sets of interacting genes and molecules that collectively control when and how specific genes are turned on or off."
+      },
+      {
+        "term": "CD4+ T cells",
+        "definition": "A major type of white blood cell that coordinates the body's immune defense by helping activate other immune cells."
+      },
+      {
+        "term": "perturb-seq",
+        "definition": "A laboratory method combining genetic disruptions, such as CRISPR, with single-cell RNA sequencing to measure cellular responses."
+      },
+      {
+        "term": "cytokine",
+        "definition": "A small signaling protein released by cells, especially in the immune system, to communicate and coordinate immune responses."
+      }
+    ]
   },
   {
     "slug": "large-language-models-are-powerful-electronic-health-record--0ab2de",
@@ -2330,7 +3062,25 @@
     "verifier_notes": "All specific numbers and findings in the summary (AUROCs, code mapping percentages, runtimes, cohort sizes, task counts) are accurately supported by the paper.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-14T10:40:00+00:00"
+    "date_posted": "2026-09-14T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "electronic health records",
+        "definition": "Digital collections of patient health information, such as medical histories, diagnoses, and treatments, recorded across clinical visits."
+      },
+      {
+        "term": "foundation models",
+        "definition": "Large artificial intelligence models trained on vast amounts of data that can be adapted to many different tasks."
+      },
+      {
+        "term": "embeddings",
+        "definition": "Numerical representations of data, like words or patient records, that capture their meaning and relationships for computer algorithms."
+      },
+      {
+        "term": "tokens",
+        "definition": "Sub-units of text, such as individual words or parts of words, that language models process as single pieces of information."
+      }
+    ]
   },
   {
     "slug": "inferring-brain-wide-interactions-using-data-constrained-rec-e157d2",
@@ -2391,7 +3141,25 @@
     "verifier_notes": "All specific claims in the summary (5% subsampling, region names, zebrafish/mouse/macaque/human findings, limitations) are supported by the paper.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-11T10:40:00+00:00"
+    "date_posted": "2026-09-11T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "current-based decomposition",
+        "definition": "A computational method that breaks down neural activity into the specific directional inputs flowing between different brain areas."
+      },
+      {
+        "term": "recurrent neural network",
+        "definition": "A type of computational model with internal feedback loops, designed to process sequences and simulate dynamic processes over time."
+      },
+      {
+        "term": "calcium imaging",
+        "definition": "An optical technique that uses fluorescent indicators to monitor and record the activity of living neurons."
+      },
+      {
+        "term": "electrophysiology",
+        "definition": "A method for measuring the electrical activity and signals produced by living cells, particularly neurons."
+      }
+    ]
   },
   {
     "slug": "identification-of-methylation-sensitive-human-transcription--ee1455",
@@ -2495,7 +3263,25 @@
     "verifier_notes": "All key numbers (284, 114, 74, 48, 99, 14 methyl plus, 13 methyl minus, 26%) and findings match the paper accurately; the TLDR's '14 prefer methylated DNA' aligns with the methyl plus classification.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-09T12:47:22.607582+00:00"
+    "date_posted": "2026-09-09T12:47:22.607582+00:00",
+    "key_terms": [
+      {
+        "term": "Transcription factors",
+        "definition": "Proteins that bind to specific DNA sequences to control the transcription of genetic information into RNA."
+      },
+      {
+        "term": "DNA binding motifs",
+        "definition": "Short, recurring sequence patterns in DNA that are specifically recognized and bound by regulatory proteins."
+      },
+      {
+        "term": "DNA methylation",
+        "definition": "A biological process where chemical methyl groups are added to DNA molecules, typically modifying gene activity without altering sequence."
+      },
+      {
+        "term": "Z-DNA",
+        "definition": "An alternative, left-handed double-helical structure of DNA that differs from the standard right-handed form."
+      }
+    ]
   },
   {
     "slug": "non-standard-proteins-in-the-lens-of-alphafold-3-a-case-stud-adf092",
@@ -2544,7 +3330,25 @@
     "verifier_notes": "All key numbers (34%, 54%, 5/7, 18-point pLDDT gap, dataset sizes, tool names) match the paper accurately.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-07T14:01:19.341342+00:00"
+    "date_posted": "2026-09-07T14:01:19.341342+00:00",
+    "key_terms": [
+      {
+        "term": "amyloids",
+        "definition": "Insoluble, aggregated protein fibers associated with various neurodegenerative diseases, characterized by ordered, repeating cross-beta sheet structures."
+      },
+      {
+        "term": "PDB",
+        "definition": "The Protein Data Bank, a primary public database containing experimentally determined three-dimensional structural data of biological molecules."
+      },
+      {
+        "term": "AlphaFold 3",
+        "definition": "An advanced artificial intelligence system developed to predict the three-dimensional structures of proteins and biomolecular complexes from amino acid sequences."
+      },
+      {
+        "term": "pLDDT",
+        "definition": "A confidence metric ranging from 0 to 100 that predicts how accurately an AI model has positioned local protein backbone atoms."
+      }
+    ]
   },
   {
     "slug": "single-cell-transcriptomic-atlas-of-alzheimer-s-disease-midd-da92fc",
@@ -2612,7 +3416,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract with no fabricated facts or contradictions.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-04T12:33:15.393879+00:00"
+    "date_posted": "2026-09-04T12:33:15.393879+00:00",
+    "key_terms": [
+      {
+        "term": "single nucleus RNA sequencing",
+        "definition": "A laboratory technique that analyzes active gene expression inside individual cell nuclei, revealing cellular differences across complex tissues."
+      },
+      {
+        "term": "middle temporal gyrus",
+        "definition": "A specific region of the brain's cerebral cortex involved in complex processes like language comprehension, memory, and visual perception."
+      },
+      {
+        "term": "microglia",
+        "definition": "The primary immune cells of the central nervous system that clear cellular debris, fight infections, and manage inflammation in the brain."
+      },
+      {
+        "term": "genome-wide association studies",
+        "definition": "A research approach that scans complete sets of DNA across large groups of people to identify genetic variations linked to diseases."
+      }
+    ]
   },
   {
     "slug": "a-genomic-catalog-of-earth-s-bacterial-and-archaeal-symbiont-2662b8",
@@ -2678,7 +3500,25 @@
     "verifier_notes": "The summary accurately reflects the paper's claims, methods, and findings without introducing contradicted or invented facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-09-02T12:37:07.077643+00:00"
+    "date_posted": "2026-09-02T12:37:07.077643+00:00",
+    "key_terms": [
+      {
+        "term": "symbiosis",
+        "definition": "A close, long-term biological relationship between two different organisms, where at least one organism benefits or relies on the other."
+      },
+      {
+        "term": "metagenome",
+        "definition": "The collective genetic material obtained directly from an environmental sample of mixed organisms, without needing to culture them first."
+      },
+      {
+        "term": "archaea",
+        "definition": "A major group of single-celled microorganisms distinct from bacteria that lack a cell nucleus and possess unique biochemical features."
+      },
+      {
+        "term": "phyla",
+        "definition": "High-level scientific categories used to classify and group related organisms based on shared evolutionary lineage and fundamental characteristics."
+      }
+    ]
   },
   {
     "slug": "the-entropic-view-of-aging-from-thermodynamics-to-biology-738546",
@@ -2731,7 +3571,25 @@
     "verifier_notes": "The summary accurately reflects the paper's three-stage model, MEAI framework, entropy examples, and limitations without introducing contradicted facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-31T15:52:48.660154+00:00"
+    "date_posted": "2026-08-31T15:52:48.660154+00:00",
+    "key_terms": [
+      {
+        "term": "Shannon entropy",
+        "definition": "A mathematical measure of randomness, uncertainty, or information disorder within a complex physical or biological system."
+      },
+      {
+        "term": "CpG methylation",
+        "definition": "A chemical modification of DNA where a methyl group attaches to cytosine, helping regulate gene activity without changing the sequence."
+      },
+      {
+        "term": "endogenous retroviruses",
+        "definition": "Ancient viral DNA sequences permanently embedded within an organism's genome, normally kept dormant by cellular regulatory mechanisms."
+      },
+      {
+        "term": "senolytics",
+        "definition": "Therapeutic compounds designed to selectively eliminate senescent cells, which are damaged, non-dividing cells that accumulate with age."
+      }
+    ]
   },
   {
     "slug": "orthofinder-improved-phylogenetic-orthology-inference-with-e-d88e67",
@@ -2781,7 +3639,25 @@
     "verifier_notes": "All specific figures (5-7% accuracy, 128h, 4096 genomes in 13d15h, 504GB, 80% higher recall 15721 vs 8686, 13 tools, core of 64) match the paper; the '80% higher recall while maintaining comparable precision' is a defensible paraphrase given RF distances 0.06 vs 0.05.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-28T19:58:44.487291+00:00"
+    "date_posted": "2026-08-28T19:58:44.487291+00:00",
+    "key_terms": [
+      {
+        "term": "orthogroups",
+        "definition": "Groups of genes across different species that all descended from a single ancestral gene in their last common ancestor."
+      },
+      {
+        "term": "gene tree-species tree reconciliation",
+        "definition": "A computational method comparing a gene family's evolutionary history to a species' history to identify gene duplications or losses."
+      },
+      {
+        "term": "comparative genomics",
+        "definition": "A field of biology that compares the complete genetic material of different species to discover evolutionary relationships and gene functions."
+      },
+      {
+        "term": "all-versus-all sequence comparisons",
+        "definition": "A computational approach that compares every genetic sequence in a dataset against every other sequence to identify similarities."
+      }
+    ]
   },
   {
     "slug": "a-complete-diploid-human-genome-benchmark-for-personalized-g-ed8d58",
@@ -2891,7 +3767,25 @@
     "verifier_notes": "All specific facts, numbers, and findings in the summary accurately match the paper abstract.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-26T08:43:07.201790+00:00"
+    "date_posted": "2026-08-26T08:43:07.201790+00:00",
+    "key_terms": [
+      {
+        "term": "diploid",
+        "definition": "Containing two complete sets of chromosomes, one inherited from each biological parent."
+      },
+      {
+        "term": "telomere-to-telomere",
+        "definition": "Describing a continuous, gapless DNA sequence spanning an entire chromosome from one physical end to the other."
+      },
+      {
+        "term": "de novo assembly",
+        "definition": "Reconstructing an organism's entire DNA sequence from short fragments from scratch, without relying on a pre-existing reference genome."
+      },
+      {
+        "term": "variant calling",
+        "definition": "The computational process of identifying specific genetic differences or mutations between an individual's DNA and a reference genome."
+      }
+    ]
   },
   {
     "slug": "esmdynamic-fast-and-accurate-prediction-of-protein-dynamic-c-1ee4f1",
@@ -2940,7 +3834,25 @@
     "verifier_notes": "The summary accurately reflects all claims made in the abstract without introducing unsupported facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-24T08:47:30.616167+00:00"
+    "date_posted": "2026-08-24T08:47:30.616167+00:00",
+    "key_terms": [
+      {
+        "term": "conformational dynamics",
+        "definition": "The continuous structural movements and shape changes that a protein undergoes to perform its biological functions."
+      },
+      {
+        "term": "molecular dynamics simulations",
+        "definition": "A computational method that models the physical movements and interactions of atoms over time according to physics principles."
+      },
+      {
+        "term": "collective variables",
+        "definition": "Simplified geometric parameters used to track, capture, and analyze major structural movements in complex molecular systems."
+      },
+      {
+        "term": "Markov state models",
+        "definition": "Mathematical frameworks that model a molecule's transitions and equilibrium behavior across distinct structural shapes over time."
+      }
+    ]
   },
   {
     "slug": "hoodscanr-profiling-single-cell-neighborhoods-in-spatial-tra-33def7",
@@ -3000,7 +3912,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract without introducing unsupported facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-21T08:40:43.092442+00:00"
+    "date_posted": "2026-08-21T08:40:43.092442+00:00",
+    "key_terms": [
+      {
+        "term": "spatial transcriptomics",
+        "definition": "A laboratory technology that measures gene activity across tissue samples while preserving the physical locations of individual cells."
+      },
+      {
+        "term": "cellular neighborhoods",
+        "definition": "The local collections and spatial arrangements of neighboring cells that surround and interact with an individual cell in tissue."
+      },
+      {
+        "term": "differential expression",
+        "definition": "A statistical technique used to identify genes whose activity levels differ significantly between distinct cell groups, tissues, or conditions."
+      },
+      {
+        "term": "Bioconductor",
+        "definition": "An open-source software platform that provides specialized computational and statistical tools for analyzing high-throughput genomic data."
+      }
+    ]
   },
   {
     "slug": "multi-omics-and-artificial-intelligence-for-precision-drug-d-2e0dc5",
@@ -3050,7 +3980,25 @@
     "verifier_notes": "All specific claims (GENTRL/DDR1 21 days, INS018_055/TNIK 18 months, SOMAmer 60%, 89% DILI accuracy, baricitinib for AD, vortioxetine for glioblastoma, costs and failure rates) are supported by the paper text.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-19T08:37:15.561997+00:00"
+    "date_posted": "2026-08-19T08:37:15.561997+00:00",
+    "key_terms": [
+      {
+        "term": "multiomics",
+        "definition": "An approach integrating data from multiple biological layers, such as genomics, proteomics, and metabolomics, to comprehensively understand biological systems."
+      },
+      {
+        "term": "target deconvolution",
+        "definition": "The process of identifying the specific molecular target or mechanism responsible for a drug's biological effect."
+      },
+      {
+        "term": "virtual screening",
+        "definition": "A computational technique used to evaluate large libraries of chemical compounds to identify those most likely to bind a drug target."
+      },
+      {
+        "term": "spatial transcriptomics",
+        "definition": "A technique that measures gene activity in tissues while preserving information about the physical location of cells."
+      }
+    ]
   },
   {
     "slug": "gene-informed-modeling-of-denitrification-process-in-groundw-536245",
@@ -3106,7 +4054,25 @@
     "verifier_notes": "Summary accurately reflects the abstract's claims about the two gene-informed models, their methods, and findings.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-17T08:42:07.732531+00:00"
+    "date_posted": "2026-08-17T08:42:07.732531+00:00",
+    "key_terms": [
+      {
+        "term": "denitrification",
+        "definition": "A biological process where microbes convert nitrate into nitrogen gases, typically under low-oxygen conditions in soil or water."
+      },
+      {
+        "term": "dynamic flux balance analysis",
+        "definition": "A mathematical modeling method that simulates cellular metabolic network activity and chemical changes dynamically over time."
+      },
+      {
+        "term": "reactive transport model",
+        "definition": "A computational simulation that predicts how chemical substances move and chemically transform through subsurface environments like groundwater."
+      },
+      {
+        "term": "functional gene abundances",
+        "definition": "A measurement of the quantity of specific genes responsible for carrying out particular biological or chemical functions in an environment."
+      }
+    ]
   },
   {
     "slug": "toll-like-receptors-in-innate-immunity-and-inflammation-from-374415",
@@ -3154,7 +4120,25 @@
     "verifier_notes": "All specific claims (myddosome as hub, MyD88-S, lipid mediator class switch, TLR7 F506S in SLE, TLR4 D299G in Gram-negative sepsis, pseudouridine evasion of TLR7/8) are supported by the paper text.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-14T09:07:36.404087+00:00"
+    "date_posted": "2026-08-14T09:07:36.404087+00:00",
+    "key_terms": [
+      {
+        "term": "Toll-like receptors",
+        "definition": "Immune cell proteins that recognize specific molecular signatures from microbes or damaged tissue to trigger defense responses."
+      },
+      {
+        "term": "pathogen-associated molecular patterns",
+        "definition": "Molecular structures common to groups of microbes that are recognized by the innate immune system as foreign invaders."
+      },
+      {
+        "term": "damage-associated molecular patterns",
+        "definition": "Host molecules released by damaged, dying, or stressed cells that signal cellular injury and trigger an immune response."
+      },
+      {
+        "term": "myddosome",
+        "definition": "A multiprotein signaling complex that assembles inside cells upon receptor activation to transmit downstream inflammatory signals."
+      }
+    ]
   },
   {
     "slug": "the-single-cell-pediatric-cancer-atlas-data-portal-and-open--c128b2",
@@ -3213,7 +4197,25 @@
     "verifier_notes": "The summary accurately reflects all facts, numbers, methods, and findings stated in the paper abstract.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-12T09:11:45.436555+00:00"
+    "date_posted": "2026-08-12T09:11:45.436555+00:00",
+    "key_terms": [
+      {
+        "term": "uniform manifold approximation and projection (UMAP)",
+        "definition": "A mathematical technique used to visualize high-dimensional biological data by projecting it into two or three dimensions."
+      },
+      {
+        "term": "copy-number variation",
+        "definition": "A type of structural genetic variation where sections of the genome are duplicated or deleted."
+      },
+      {
+        "term": "spatial transcriptomics",
+        "definition": "A technique that measures gene activity across tissue sections while maintaining information about each cell's physical position."
+      },
+      {
+        "term": "CITE-seq",
+        "definition": "A single-cell method that simultaneously measures both RNA gene expression and surface protein abundance within the same cell."
+      }
+    ]
   },
   {
     "slug": "igraph-1-0-enables-fast-and-robust-network-analysis-across-p-af201b",
@@ -3268,7 +4270,25 @@
     "verifier_notes": "All claims in the summary are supported by the paper text.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-10T11:47:45.427211+00:00"
+    "date_posted": "2026-08-10T11:47:45.427211+00:00",
+    "key_terms": [
+      {
+        "term": "edges",
+        "definition": "The connections or links between points or nodes within a network, representing relationships or interactions."
+      },
+      {
+        "term": "community detection",
+        "definition": "Algorithmic methods used to identify clusters or tightly connected groups of nodes within a complex network."
+      },
+      {
+        "term": "graph layout",
+        "definition": "The computational arrangement of nodes and their connections in space to create clear visual diagrams of networks."
+      },
+      {
+        "term": "continuous integration",
+        "definition": "An automated software development practice where code updates are systematically merged and tested to catch errors early."
+      }
+    ]
   },
   {
     "slug": "comprehensive-benchmarking-of-tools-for-nanopore-based-detec-55c03e",
@@ -3322,7 +4342,25 @@
     "verifier_notes": "All key claims (F1 0.996 for RockFish, non-CpG v5r3, 6mA v5r1 F1>0.95, 4mC 0.8-0.9, DeepPlant 84GB RAM vs Dorado 12-14GB, limitations) are accurately supported by the paper.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-07T10:40:00+00:00"
+    "date_posted": "2026-08-07T10:40:00+00:00",
+    "key_terms": [
+      {
+        "term": "DNA methylation",
+        "definition": "A biological process where chemical methyl groups are added to DNA molecules, altering gene expression without changing the underlying genetic sequence."
+      },
+      {
+        "term": "CpG methylation",
+        "definition": "The attachment of a methyl group specifically to a cytosine base positioned directly next to a guanine base in DNA."
+      },
+      {
+        "term": "6-methyladenine",
+        "definition": "An epigenetic DNA modification where a methyl group is added to an adenine base, commonly found in bacteria."
+      },
+      {
+        "term": "EMSeq",
+        "definition": "An enzymatic sequencing method used to identify cytosine modifications across a genome without causing the damage typical of chemical treatments."
+      }
+    ]
   },
   {
     "slug": "tropical-geometry-of-phylogenetic-tree-space-a-statistical-p-74ae44",
@@ -3371,7 +4409,25 @@
     "verifier_notes": "All specific facts, numbers, and findings in the summary match the paper's content accurately.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-05T10:34:38.937043+00:00"
+    "date_posted": "2026-08-05T10:34:38.937043+00:00",
+    "key_terms": [
+      {
+        "term": "Phylogenetic trees",
+        "definition": "Branching diagrams that mathematically represent the evolutionary relationships and ancestral history among different biological species or genes."
+      },
+      {
+        "term": "tropical geometry",
+        "definition": "A mathematical system that redefines standard arithmetic operations by replacing addition with finding minimums or maximums and multiplication with addition."
+      },
+      {
+        "term": "BHV space",
+        "definition": "A continuous geometric space designed to represent and compare phylogenetic trees of varying branching structures and branch lengths."
+      },
+      {
+        "term": "geodesics",
+        "definition": "The shortest possible paths connecting two points within a curved or non-Euclidean geometric space."
+      }
+    ]
   },
   {
     "slug": "inferring-variant-specific-effective-reproduction-numbers-fr-5706d0",
@@ -3418,7 +4474,25 @@
     "verifier_notes": "The summary accurately reflects the paper's abstract; minor interpretive framing like 'proving' is defensible paraphrase.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-08-03T11:22:39.124214+00:00"
+    "date_posted": "2026-08-03T11:22:39.124214+00:00",
+    "key_terms": [
+      {
+        "term": "effective reproduction number",
+        "definition": "The average number of secondary infections caused by a single infected person in a population where some immunity already exists."
+      },
+      {
+        "term": "variants of concern",
+        "definition": "Mutated virus strains designated by health officials as having higher transmissibility, more severe disease, or reduced response to vaccines and treatments."
+      },
+      {
+        "term": "variants of interest",
+        "definition": "Emerging virus strains with genetic changes suspected to affect transmission or disease severity that warrant focused epidemiological tracking."
+      },
+      {
+        "term": "genetic sequence data",
+        "definition": "Information revealing the exact biological code of an organism's genome, used to identify specific mutations and distinguish different viral lineages."
+      }
+    ]
   },
   {
     "slug": "accelerating-scientific-discovery-with-co-scientist-7fd5e0",
@@ -3514,7 +4588,25 @@
     "verifier_notes": "All specific facts (Gemini 2.0, IC50 values, cell lines, model comparisons, drug combinations, cf-PICI mechanism, 203 goals) are supported by the paper.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-07-31T10:40:51.786631+00:00"
+    "date_posted": "2026-07-31T10:40:51.786631+00:00",
+    "key_terms": [
+      {
+        "term": "drug repurposing",
+        "definition": "Finding new therapeutic applications for existing, approved, or previously studied medications outside their original intended medical use."
+      },
+      {
+        "term": "antimicrobial resistance",
+        "definition": "The ability of microorganisms, such as bacteria, to survive exposure to medicines designed to kill them or stop their growth."
+      },
+      {
+        "term": "in vitro",
+        "definition": "Biological experiments or procedures performed in an artificial laboratory environment, such as test tubes or culture dishes, outside a living organism."
+      },
+      {
+        "term": "acute myeloid leukemia",
+        "definition": "A rapidly progressing cancer of the blood and bone marrow characterized by the overproduction of abnormal, immature white blood cells."
+      }
+    ]
   },
   {
     "slug": "iq-tree-3-phylogenomic-inference-software-using-complex-evol-c53167",
@@ -3575,7 +4667,25 @@
     "verifier_notes": "All claims in the summary are supported by the paper text, including features, limitations, and applications; automatic mixture model for DNA via MixtureFinder is accurate.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-07-29T10:40:01.715421+00:00"
+    "date_posted": "2026-07-29T10:40:01.715421+00:00",
+    "key_terms": [
+      {
+        "term": "phylogenetic trees",
+        "definition": "Branching diagrams representing the evolutionary relationships and common ancestry among different biological species or genetic sequences."
+      },
+      {
+        "term": "maximum likelihood",
+        "definition": "A statistical method used to evaluate and identify the evolutionary tree that makes the observed genetic data most probable."
+      },
+      {
+        "term": "mixture models",
+        "definition": "Statistical frameworks that accommodate varying evolutionary patterns and rates across different positions in genetic sequences."
+      },
+      {
+        "term": "concordance factors",
+        "definition": "Metrics used in phylogenetics to quantify the level of agreement among different genes or sequence sites for a specific evolutionary relationship."
+      }
+    ]
   },
   {
     "slug": "biomaster-multi-agent-system-for-automated-bioinformatics-an-01df74",
@@ -3634,7 +4744,25 @@
     "verifier_notes": "The summary faithfully reflects the abstract's claims about BioMaster's methods, tasks, and findings without introducing unsupported facts.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-07-27T11:20:24.018684+00:00"
+    "date_posted": "2026-07-27T11:20:24.018684+00:00",
+    "key_terms": [
+      {
+        "term": "Retrieval-Augmented Generation",
+        "definition": "An artificial intelligence method that retrieves relevant external knowledge to help language models generate more accurate and context-aware responses."
+      },
+      {
+        "term": "RNA-seq",
+        "definition": "A laboratory sequencing technique used to detect and quantify RNA molecules, revealing which genes are actively expressed in a biological sample."
+      },
+      {
+        "term": "ChIP-seq",
+        "definition": "A genomic technique that combines antibody isolation with high-throughput sequencing to identify where specific proteins bind across the genome."
+      },
+      {
+        "term": "single-cell analysis",
+        "definition": "The study of individual cells to examine cellular diversity and molecular characteristics that are often masked in bulk tissue samples."
+      }
+    ]
   },
   {
     "slug": "advancing-bioinformatics-with-language-models-components-app-2ce9d9",
@@ -3686,6 +4814,24 @@
     "verifier_notes": "The summary accurately reflects the abstract's content regarding LLM components, domains, and practical guidance without introducing unsupported specifics.",
     "verifier_unsupported_claims": [],
     "status": "published",
-    "date_posted": "2026-07-27T08:17:51.120281+00:00"
+    "date_posted": "2026-07-27T08:17:51.120281+00:00",
+    "key_terms": [
+      {
+        "term": "bioinformatics",
+        "definition": "An interdisciplinary field that uses computational tools and algorithms to analyze, interpret, and model complex biological data."
+      },
+      {
+        "term": "tokenization",
+        "definition": "The computational process of breaking biological sequences or text into smaller discrete segments, called tokens, for machine learning models to analyze."
+      },
+      {
+        "term": "transformer models",
+        "definition": "Neural network architectures that process sequential data simultaneously, relying on attention mechanisms to capture long-range interactions between elements."
+      },
+      {
+        "term": "attention mechanism",
+        "definition": "A deep learning technique that dynamically assigns weights to different parts of an input sequence based on their relevance."
+      }
+    ]
   }
 ]
