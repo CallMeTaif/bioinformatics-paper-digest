@@ -1,5 +1,75 @@
 [
   {
+    "slug": "a-large-phylogenetic-tree-for-euphyllophytes-630c95",
+    "doi": "10.1002/aps3.70092",
+    "title": "A large phylogenetic tree for euphyllophytes",
+    "authors": [
+      "Tom Carruthers",
+      "William J. Baker",
+      "Wolf L. Eiserhardt",
+      "Félix Forest",
+      "Alexandre Rizzo Zuntini",
+      "Jared T. Miller",
+      "Stephen A. Smith"
+    ],
+    "venue": "Applications in Plant Sciences",
+    "publication_date": "2026-11-10",
+    "source": "openalex",
+    "is_preprint": false,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "original_url": "https://doi.org/10.1002/aps3.70092",
+    "pdf_original_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aps3.70092",
+    "hosted_pdf_path": null,
+    "can_host": true,
+    "abstract": "Premise: Molecular datasets for estimating phylogenetic trees increasingly include more species and gene regions, and trees are often constructed using backbone phylogenies, subtrees, and other techniques to address the challenges of large dataset size. Currently, there is no established approach to integrate these rapidly expanding datasets. Methods: We generated a phylogenetic tree (and 1000 bootstrap trees) with divergence times that span euphyllophytes. To do this, we integrated taxonomically broad dated backbone phylogenies with species-level trees generated from phylogenetic analysis of individual clades. Datasets for species-level trees were assembled using PyPHLAWD. Results: The resulting dated phylogenetic tree includes 121,641 angiosperm species, 1026 gymnosperms, and 5603 ferns. This is the largest euphyllophyte phylogenetic tree constructed to date. Topological uncertainty spikes at the start of the Cretaceous and gradually increases during the Cenozoic. Uncertainty in age estimates gradually increases in the Cenozoic but increases dramatically in the most recent 5 Myr. Discussion: This dated phylogenetic framework can underpin evolutionary studies spanning euphyllophytes and enable the integration of insights from the recent to the distant past. Our approach also enables the tree to be easily updated in the future to reflect increases in data availability, as well as systematic and taxonomic advances within specific clades.",
+    "subfield_tags": [
+      "phylogenetics"
+    ],
+    "tag_accent": "G",
+    "difficulty_level": "intermediate",
+    "summary": {
+      "tldr": "Researchers constructed the largest dated phylogenetic tree for euphyllophytes to date, encompassing 121,641 angiosperms, 1026 gymnosperms, and 5603 ferns.",
+      "problem": "There is currently no established method to integrate rapidly expanding molecular datasets, which include increasing numbers of species and gene regions, into massive phylogenetic trees.",
+      "methods": "The authors integrated taxonomically broad dated backbone phylogenies with species-level trees generated for individual clades using the PyPHLAWD tool, producing a massive phylogenetic tree and 1000 bootstrap trees with divergence times.",
+      "findings": "The resulting tree contains 121,641 angiosperm species, 1026 gymnosperms, and 5603 ferns. The analysis revealed that topological uncertainty spikes at the beginning of the Cretaceous period and gradually increases throughout the Cenozoic. Additionally, uncertainty in age estimates increases gradually during the Cenozoic but rises dramatically within the most recent 5 million years.",
+      "why": "This framework provides a comprehensive, easily updatable evolutionary timeline for euphyllophytes that can integrate insights from both the recent and distant past as new data becomes available.",
+      "limitations": "The paper notes significant topological uncertainty at the start of the Cretaceous and dramatic increases in age estimate uncertainty within the most recent 5 million years.",
+      "takeaway": "By combining backbone phylogenies with clade-specific trees using PyPHLAWD, researchers successfully built a record-breaking phylogenetic tree of over 128,000 euphyllophyte species.",
+      "topic": "phylogenetics",
+      "difficulty": "intermediate",
+      "model": "gemini-pro-latest",
+      "provider": "google"
+    },
+    "summary_provider": "google",
+    "used_full_text": false,
+    "verifier_score": 0.97,
+    "verifier_verdict": "pass",
+    "verifier_provider": "anthropic",
+    "verifier_notes": "All claims match the paper; the ~128,000 total is a correct sum of the stated species counts.",
+    "verifier_unsupported_claims": [],
+    "status": "published",
+    "key_terms": [
+      {
+        "term": "euphyllophytes",
+        "definition": "A major lineage of vascular plants consisting of ferns and seed plants, characterized by true leaves with branched veins."
+      },
+      {
+        "term": "phylogenetic tree",
+        "definition": "A branching diagram illustrating the evolutionary relationships and lines of descent among various biological species or organisms."
+      },
+      {
+        "term": "bootstrap trees",
+        "definition": "Replicate phylogenetic trees generated by statistical resampling of data to evaluate the confidence or reliability of branch patterns."
+      },
+      {
+        "term": "clades",
+        "definition": "Groups of organisms composed of a single common ancestor and all of its evolutionary descendants."
+      }
+    ],
+    "date_posted": "2026-12-15T04:33:44.067850+00:00"
+  },
+  {
     "slug": "from-cluster-to-claim-calibrating-interpretation-in-single-c-1b5e4e",
     "doi": "10.1002/ggn2.70045",
     "title": "From Cluster to Claim: Calibrating Interpretation in Single‐Cell Transcriptomics",
