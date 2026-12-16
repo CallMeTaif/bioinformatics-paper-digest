@@ -1,17 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import ReadingStatus from '../components/ReadingStatus.astro';
-import { allPapers, allWeeks, tagLabel, accentVar, formatDate, readingMinutes } from '../lib/papers';
+import { allPapers, featuredWeek, weekRange, tagLabel, accentVar, formatDate, readingMinutes } from '../lib/papers';
 
 const papers = allPapers();
 const lead = papers[0];
 const side = papers.slice(1, 5);          // "Also this week"
 const grid = papers.slice(5, 11);         // a curated handful; the rest live in the Library
 const leadTag = lead ? tagLabel(lead.subfield_tags?.[0] ?? 'bioinformatics') : '';
-const latestWeek = allWeeks()[0];
+const fw = featuredWeek();
+const fwPapers = fw ? [...fw.papers].sort((a, b) => (a.date_posted ?? '').localeCompare(b.date_posted ?? '')) : [];
 ---
 <Base>
   <section class="hero">
+    {fw && (
+      <a class="recap-pill" href={`/week/${fw.id}`}>
+        <span class="rp-k">Weekly recap</span>
+        <span class="rp-t">{weekRange(fw)} · {fw.papers.length} papers</span>
+        <span class="rp-go">Catch up →</span>
+      </a>
+    )}
     <h1>Bioinformatics, distilled.</h1>
     <p>
       Keep up with the field without drowning in PDFs. The strongest new open-access research —
@@ -48,10 +56,28 @@ const latestWeek = allWeeks()[0];
                 <span class="m">{p.venue ?? 'Unknown venue'} · {formatDate(p.publication_date)} · {readingMinutes(p)} min</span>
               </a>
             ))}
-            {latestWeek && <a class="ed-recap" href={`/week/${latestWeek.id}`}>This week's recap →</a>}
           </aside>
         )}
       </div>
+
+      {fw && (
+        <a class="recap-band" href={`/week/${fw.id}`}>
+          <div class="rb-head">
+            <span class="rb-eyebrow">Weekly recap</span>
+            <span class="rb-title">The week in bioinformatics</span>
+            <span class="rb-range">{weekRange(fw)} · {fw.papers.length} paper{fw.papers.length === 1 ? '' : 's'}</span>
+          </div>
+          <ol class="rb-list">
+            {fwPapers.slice(0, 4).map((p) => (
+              <li style={`--acc:${accentVar(p.tag_accent)}`}>
+                <span class="rb-t">{p.title}</span>
+                <span class="rb-tag">{tagLabel(p.subfield_tags?.[0] ?? 'bioinformatics')}</span>
+              </li>
+            ))}
+          </ol>
+          <span class="rb-cta">Catch up on the week →</span>
+        </a>
+      )}
 
       {grid.length > 0 && (
         <div class="ed-grid">

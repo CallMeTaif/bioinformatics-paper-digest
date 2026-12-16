@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ReadingStatus from '../../components/ReadingStatus.astro';
-import { allPapers, getPaper, SUMMARY_SECTIONS, accentVar, formatDate, readingMinutes, tagLabel } from '../../lib/papers';
+import { allPapers, getPaper, SUMMARY_SECTIONS, accentVar, formatDate, readingMinutes, tagLabel, weekOfPaper, weekRange } from '../../lib/papers';
 import { citationText, bibtex } from '../../lib/cite';
 
 export function getStaticPaths() {
@@ -13,6 +13,7 @@ const paper = getPaper(slug!);
 if (!paper) return Astro.redirect('/404');
 
 const tag = paper.subfield_tags?.[0] ?? 'bioinformatics';
+const week = weekOfPaper(paper);
 const authEnabled = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
 // We only host a copy when the licence permits redistribution; otherwise we link out.
 const hostedPdf = paper.hosted_pdf_path;
@@ -201,6 +202,14 @@ const jsonLd = {
       </div>
     </aside>
   </div>
+
+  {week && week.papers.length > 1 && (
+    <a class="week-ribbon" href={`/week/${week.id}`}>
+      <span class="wrb-k">Weekly recap</span>
+      <span class="wrb-t">Part of the week of {weekRange(week)} — see all {week.papers.length} papers from that week</span>
+      <span class="wrb-go">→</span>
+    </a>
+  )}
 
   {related.length > 0 && (
     <section class="related">

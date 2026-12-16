@@ -71,6 +71,17 @@ a:hover { text-decoration: underline; }
 .nav { display: flex; gap: 18px; align-items: center; }
 .nav a { color: var(--muted); font-size: 0.95rem; }
 .nav a:hover { color: var(--text); text-decoration: none; }
+.nav a, .auth a { white-space: nowrap; }
+/* Phones: logo on its own row, menu below as one swipeable row (nothing gets cut off). */
+@media (max-width: 720px) {
+  .site-header .inner { flex-wrap: wrap; row-gap: 6px; padding: 10px 16px 8px; }
+  .nav {
+    width: 100%; gap: 18px; overflow-x: auto; scrollbar-width: none;
+    padding-bottom: 2px; -webkit-overflow-scrolling: touch;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav .theme-toggle { flex: none; }
+}
 
 .theme-toggle {
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
@@ -361,6 +372,64 @@ a:hover { text-decoration: underline; }
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
   margin-top: 46px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.88rem;
 }
+
+/* --- weekly recap: home-page band --- */
+.recap-band {
+  display: grid; grid-template-columns: minmax(180px, 0.75fr) minmax(0, 2fr) auto; gap: 28px; align-items: center;
+  margin: 4px 0 40px; padding: 22px 26px; color: var(--text);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--primary) 12%, var(--surface)), var(--surface) 60%);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border)); border-radius: var(--radius);
+  transition: border-color .15s, transform .15s;
+}
+.recap-band:hover { text-decoration: none; border-color: var(--primary); transform: translateY(-1px); }
+.rb-head { display: flex; flex-direction: column; gap: 4px; }
+.rb-eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
+.rb-title { font-family: var(--font-read); font-weight: 600; font-size: 1.45rem; line-height: 1.2; }
+.rb-range { color: var(--muted); font-family: var(--font-mono); font-size: 0.78rem; }
+.rb-list { min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: rb; }
+.rb-list li { display: flex; align-items: baseline; gap: 10px; counter-increment: rb; min-width: 0; }
+.rb-list li::before {
+  content: counter(rb); font-family: var(--font-mono); font-size: 0.72rem; color: var(--acc, var(--primary));
+  border: 1px solid var(--acc, var(--primary)); border-radius: 999px; width: 1.6em; height: 1.6em;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+}
+.rb-t { flex: 1; font-weight: 600; font-size: 0.95rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.rb-tag { color: var(--muted); font-size: 0.78rem; white-space: nowrap; margin-left: auto; padding-left: 8px; }
+.rb-cta {
+  background: var(--primary); color: #04211d; font-weight: 600; font-size: 0.9rem;
+  padding: 10px 16px; border-radius: 9px; white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .recap-band { grid-template-columns: 1fr; gap: 16px; }
+  .rb-tag { display: none; }
+  .rb-cta { justify-self: start; }
+}
+
+/* --- weekly recap: announcement pill above the home headline --- */
+.recap-pill {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 5px 6px 5px 6px;
+  border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--border)); border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface)); color: var(--text); font-size: 0.85rem;
+  max-width: 100%;
+}
+.recap-pill:hover { border-color: var(--primary); text-decoration: none; }
+.rp-k {
+  background: var(--primary); color: #04211d; font-weight: 600; font-size: 0.74rem;
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+}
+.rp-t { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-go { color: var(--primary); font-weight: 600; padding-right: 8px; white-space: nowrap; }
+
+/* --- weekly recap: link on paper pages + library lede --- */
+.week-ribbon {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 8px; padding: 14px 18px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text);
+}
+.week-ribbon:hover { border-color: var(--primary); text-decoration: none; }
+.wrb-k { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); white-space: nowrap; }
+.wrb-t { flex: 1; font-size: 0.92rem; }
+.wrb-go { color: var(--primary); font-size: 1.1rem; }
+.lib-lede { margin-top: 6px !important; font-size: 0.98rem !important; }
 
 /* --- weekly recap archive --- */
 .weeks-archive { display: flex; flex-direction: column; gap: 28px; padding: 6px 0 80px; max-width: 820px; }

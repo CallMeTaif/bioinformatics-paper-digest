@@ -151,6 +151,21 @@ export const TOPIC_INTROS: Record<string, string> = {
 // on BioRead (date_posted). Week ids look like "2026-50".
 export interface Week { id: string; year: number; week: number; start: Date; end: Date; papers: Paper[] }
 
+// The recap week a paper belongs to (by when it went live on BioRead).
+export function weekOfPaper(p: Paper): Week | undefined {
+  const iso = p.date_posted ?? p.publication_date;
+  if (!iso) return undefined;
+  const id = isoWeekOf(new Date(iso)).id;
+  return allWeeks().find((w) => w.id === id);
+}
+
+// The week to feature on the home page: the newest one, unless it has only just
+// started (fewer than 2 papers) — then the last full week reads better.
+export function featuredWeek(): Week | undefined {
+  const w = allWeeks();
+  return w[0] && w[0].papers.length < 2 && w[1] ? w[1] : w[0];
+}
+
 function isoWeekOf(d: Date): { id: string; year: number; week: number; start: Date; end: Date } {
   const day = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
   const dow = day.getUTCDay() || 7;                     // Mon=1 … Sun=7
