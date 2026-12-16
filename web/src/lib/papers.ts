@@ -146,6 +146,52 @@ export const TOPIC_INTROS: Record<string, string> = {
     'Methods, software and data infrastructure that cut across biology — the tools the rest of the field is built on.',
 };
 
+// --- weekly recaps -------------------------------------------------------
+// Weeks run Monday–Sunday (ISO weeks) and group papers by when they went live
+// on BioRead (date_posted). Week ids look like "2026-50".
+export interface Week { id: string; year: number; week: number; start: Date; end: Date; papers: Paper[] }
+
+function isoWeekOf(d: Date): { id: string; year: number; week: number; start: Date; end: Date } {
+  const day = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  const dow = day.getUTCDay() || 7;                     // Mon=1 … Sun=7
+  const start = new Date(day); start.setUTCDate(day.getUTCDate() - (dow - 1));
+  const end = new Date(start); end.setUTCDate(start.getUTCDate() + 6);
+  const thu = new Date(start); thu.setUTCDate(start.getUTCDate() + 3);   // ISO year = year of Thursday
+  const year = thu.getUTCFullYear();
+  const week = Math.ceil(((thu.getTime() - Date.UTC(year, 0, 1)) / 86400000 + 1) / 7);
+  return { id: `${year}-${String(week).padStart(2, '0')}`, year, week, start, end };
+}
+
+export function allWeeks(): Week[] {
+  const map = new Map<string, Week>();
+  for (const p of allPapers()) {
+    const iso = p.date_posted ?? p.publication_date;
+    if (!iso) continue;
+    const w = isoWeekOf(new Date(iso));
+    if (!map.has(w.id)) map.set(w.id, { ...w, papers: [] });
+    map.get(w.id)!.papers.push(p);
+  }
+  return [...map.values()].sort((a, b) => b.start.getTime() - a.start.getTime());
+}
+
+// "Dec 7 – 13, 2026" · "Nov 30 – Dec 6, 2026" · "Dec 28, 2026 – Jan 3, 2027"
+export function weekRange(w: { start: Date; end: Date }): string {
+  const m = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+  const s = w.start, e = w.end;
+  if (s.getUTCFullYear() !== e.getUTCFullYear())
+    return `${m(s)} ${s.getUTCDate()}, ${s.getUTCFullYear()} – ${m(e)} ${e.getUTCDate()}, ${e.getUTCFullYear()}`;
+  if (s.getUTCMonth() !== e.getUTCMonth())
+    return `${m(s)} ${s.getUTCDate()} – ${m(e)} ${e.getUTCDate()}, ${e.getUTCFullYear()}`;
+  return `${m(s)} ${s.getUTCDate()} – ${e.getUTCDate()}, ${e.getUTCFullYear()}`;
+}
+
+// Topics covered in a week, most papers first.
+export function weekTopics(w: Week): string[] {
+  const c = new Map<string, number>();
+  for (const p of w.papers) { const t = p.subfield_tags?.[0] ?? 'bioinformatics'; c.set(t, (c.get(t) ?? 0) + 1); }
+  return [...c.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
+}
+
 // Topics that currently have at least one published paper, most papers first.
 export function topicsWithPapers(): { tag: string; count: number }[] {
   const counts = new Map<string, number>();

@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import ReadingStatus from '../components/ReadingStatus.astro';
-import { allPapers, tagLabel, accentVar, formatDate, readingMinutes } from '../lib/papers';
+import { allPapers, allWeeks, tagLabel, accentVar, formatDate, readingMinutes } from '../lib/papers';
 
 const papers = allPapers();
 const lead = papers[0];
 const side = papers.slice(1, 5);          // "Also this week"
 const grid = papers.slice(5, 11);         // a curated handful; the rest live in the Library
 const leadTag = lead ? tagLabel(lead.subfield_tags?.[0] ?? 'bioinformatics') : '';
+const latestWeek = allWeeks()[0];
 ---
 <Base>
   <section class="hero">
@@ -47,6 +48,7 @@ const leadTag = lead ? tagLabel(lead.subfield_tags?.[0] ?? 'bioinformatics') : '
                 <span class="m">{p.venue ?? 'Unknown venue'} · {formatDate(p.publication_date)} · {readingMinutes(p)} min</span>
               </a>
             ))}
+            {latestWeek && <a class="ed-recap" href={`/week/${latestWeek.id}`}>This week's recap →</a>}
           </aside>
         )}
       </div>

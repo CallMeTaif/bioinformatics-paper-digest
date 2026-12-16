@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allWeeks, weekRange, weekTopics, tagLabel, accentVar, formatDate, readingMinutes } from '../../lib/papers';
+
+export function getStaticPaths() {
+  return allWeeks().map((w) => ({ params: { id: w.id } }));
+}
+
+const weeks = allWeeks();                       // newest first
+const i = weeks.findIndex((w) => w.id === Astro.params.id);
+const w = weeks[i];
+const newer = weeks[i - 1];
+const older = weeks[i + 1];
+const papers = [...w.papers].sort((a, b) => (a.date_posted ?? '').localeCompare(b.date_posted ?? ''));
+const topics = weekTopics(w);
+const range = weekRange(w);
+const inProgress = Date.now() <= w.end.getTime() + 86_400_000;
+const dayLabel = (iso?: string | null) =>
+  iso ? new Date(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' }) : '';
+---
+<Base
+  title={`This week in bioinformatics · ${range} — BioRead`}
+  description={`${w.papers.length} new paper summar${w.papers.length === 1 ? 'y' : 'ies'} from ${range}: ${topics.map(tagLabel).join(', ')}.`}
+  image={`/og/week/${w.id}.png`}
+>
+  <article class="recap">
+    <header class="recap-head">
+      <a class="topic-eyebrow" href="/weeks">Weekly recap · Week {w.week}</a>
+      <h1>This week in bioinformatics</h1>
+      <p class="recap-sub">
+        {range} · {w.papers.length} paper{w.papers.length === 1 ? '' : 's'}{inProgress && ' so far'}
+      </p>
+      <div class="chips recap-topics">
+        {topics.map((t) => {
+          const p = w.papers.find((x) => (x.subfield_tags?.[0] ?? 'bioinformatics') === t)!;
+          return <a class="chip tag" href={`/topic/${t}`} style={`--chip-accent:${accentVar(p.tag_accent)}`}>{tagLabel(t)}</a>;
+        })}
+      </div>
+    </header>
+    <div class="basepair-divider" role="presentation"></div>
+
+    <ol class="recap-list">
+      {papers.map((p) => (
+        <li class="recap-item" style={`--acc:${accentVar(p.tag_accent)}`}>
+          <div class="recap-day">{dayLabel(p.date_posted)}</div>
+          <a class="recap-title" href={`/paper/${p.slug}`}>{p.title}</a>
+          <div class="recap-meta">
+            {p.venue ?? 'Unknown venue'} · {tagLabel(p.subfield_tags?.[0] ?? 'bioinformatics')} · {p.difficulty_level} · {readingMinutes(p)} min read
+          </div>
+          <p class="recap-tldr">{p.summary.tldr}</p>
+          {p.key_terms && p.key_terms.length > 0 && (
+            <p class="recap-terms"><span>Key terms</span> {p.key_terms.map((k) => k.term).join(' · ')}</p>
+          )}
+          <a class="recap-read" href={`/paper/${p.slug}`}>Read the summary →</a>
+        </li>
+      ))}
+    </ol>
+
+    <nav class="recap-nav" aria-label="Other weeks">
+      {older ? <a href={`/week/${older.id}`}>← {weekRange(older)}</a> : <span></span>}
+      <a href="/weeks">All weeks</a>
+      {newer ? <a href={`/week/${newer.id}`}>{weekRange(newer)} →</a> : <span></span>}
+    </nav>
+  </article>
+</Base>

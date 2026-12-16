@@ -143,6 +143,14 @@ const jsonLd = {
         <div class="reading-box">
           <span class="reading-label">My reading</span>
           <ReadingStatus slug={paper.slug} />
+          <div class="notes" id="notes" data-slug={paper.slug} hidden>
+            <label for="note-body" class="reading-label notes-label">
+              My notes <span class="note-priv">only you can see these</span>
+            </label>
+            <textarea id="note-body" class="note-body" rows="4" maxlength="5000"
+              placeholder="What stood out, questions, how you might use it…"></textarea>
+            <span class="note-status" id="note-status" aria-live="polite"></span>
+          </div>
         </div>
       )}
 
@@ -214,7 +222,47 @@ const jsonLd = {
   )}
 
   <script>
-    import { supabase } from '../../lib/supabase';
+    import { supabase, onceSession } from '../../lib/supabase';
+
+    // Private notes — one per (user, paper), autosaved. RLS keeps them owner-only
+    // (see supabase/paper_notes.sql). Stays hidden if the table isn't there yet.
+    const notes = document.getElementById('notes');
+    if (notes && supabase) {
+      const slug = notes.dataset.slug!;
+      const box = document.getElementById('note-body') as HTMLTextAreaElement;
+      const status = document.getElementById('note-status')!;
+      onceSession(async (user) => {
+        if (!user) return;
+        const { data, error } = await supabase!
+          .from('paper_notes').select('body').eq('paper_slug', slug).maybeSingle();
+        if (error) return;                       // table missing / offline → keep hidden
+        box.value = data?.body ?? '';
+        notes.hidden = false;
+
+        let saved = box.value.trim();
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const save = async () => {
+          clearTimeout(timer);
+          const body = box.value.trim();
+          if (body === saved) return;
+          status.textContent = 'Saving…';
+          const res = body
+            ? await supabase!.from('paper_notes').upsert(
+                { user_id: user.id, paper_slug: slug, body }, { onConflict: 'user_id,paper_slug' })
+            : await supabase!.from('paper_notes').delete().eq('user_id', user.id).eq('paper_slug', slug);
+          if (res.error) { status.textContent = 'Couldn’t save — will retry'; return; }
+          saved = body;
+          status.textContent = body ? 'Saved' : 'Note removed';
+        };
+        box.addEventListener('input', () => {
+          status.textContent = '';
+          clearTimeout(timer);
+          timer = setTimeout(save, 900);
+        });
+        box.addEventListener('blur', save);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+      });
+    }
 
     // "Was this summary accurate?" — anyone may vote; the table is insert-only
     // for the public (see supabase/summary_feedback.sql).

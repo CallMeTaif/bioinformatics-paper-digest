@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { allWeeks, weekRange, weekTopics, tagLabel } from '../lib/papers';
+
+const weeks = allWeeks();
+// Group weeks by the month their Monday falls in (newest first).
+const months: { label: string; weeks: typeof weeks }[] = [];
+for (const w of weeks) {
+  const label = w.start.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const last = months[months.length - 1];
+  if (last && last.label === label) last.weeks.push(w);
+  else months.push({ label, weeks: [w] });
+}
+---
+<Base title="Weekly recaps — BioRead" description="Every week of BioRead in one place: the new bioinformatics papers summarized each week." image="/og/default.png">
+  <section class="hero" style="padding:40px 0 12px;">
+    <h1>Weekly recaps</h1>
+    <p>Each week's new papers, gathered on one page — the quickest way to catch up.</p>
+  </section>
+  <div class="basepair-divider" role="presentation"></div>
+
+  <div class="weeks-archive">
+    {months.map((m) => (
+      <section class="weeks-month">
+        <h2>{m.label}</h2>
+        <ul>
+          {m.weeks.map((w) => (
+            <li>
+              <a class="week-row" href={`/week/${w.id}`}>
+                <span class="wr-range">{weekRange(w)}</span>
+                <span class="wr-count">{w.papers.length} paper{w.papers.length === 1 ? '' : 's'}</span>
+                <span class="wr-topics">{weekTopics(w).map(tagLabel).join(' · ')}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

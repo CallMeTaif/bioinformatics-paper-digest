@@ -5,12 +5,25 @@ import Base from '../layouts/Base.astro';
   <section class="hero" style="padding:40px 0 12px;">
     <h1>My Library</h1>
   </section>
+
+  <section class="stats" id="stats" hidden aria-label="Your reading stats">
+    <div class="stat-tiles">
+      <div class="stat"><span class="stat-n" id="s-month">0</span><span class="stat-l">finished this month</span></div>
+      <div class="stat"><span class="stat-n" id="s-done">0</span><span class="stat-l">finished in total</span></div>
+      <div class="stat"><span class="stat-n" id="s-reading">0</span><span class="stat-l">reading now</span></div>
+      <div class="stat"><span class="stat-n" id="s-want">0</span><span class="stat-l">saved for later</span></div>
+      <div class="stat"><span class="stat-n" id="s-notes">0</span><span class="stat-l">notes written</span></div>
+    </div>
+    <p class="stat-topics" id="s-topics" hidden></p>
+  </section>
+
   <div class="filters" id="lib-filter" hidden>
-    <select id="f-status" class="filter">
-      <option value="">All statuses</option>
+    <select id="f-status" class="filter" aria-label="Show">
+      <option value="">Everything</option>
       <option value="reading" selected>Reading</option>
       <option value="want">Read later</option>
       <option value="done">Done</option>
+      <option value="notes">Notes</option>
     </select>
   </div>
 
@@ -20,23 +33,24 @@ import Base from '../layouts/Base.astro';
     <a href="/login?next=/my-library">Sign in</a> to save papers and track your reading.
   </p>
   <p id="loading" class="empty">Loading your library…</p>
-  <p id="empty" class="empty" hidden>Nothing saved yet.</p>
+  <p id="empty" class="empty" hidden>Nothing saved yet — use <b>Read later</b>, <b>Reading</b> or <b>Done</b> on any paper.</p>
 
   <div id="board" hidden></div>
 
   <script>
     import { supabase, onceSession, STATUS_LABELS, type ReadingStatus } from '../lib/supabase';
-    import { allPapers, formatDate } from '../lib/papers';
+    import { allPapers, formatDate, tagLabel } from '../lib/papers';
 
-    const ORDER: ReadingStatus[] = ['reading', 'want', 'done'];
+    type Group = ReadingStatus | 'notes';
+    const ORDER: Group[] = ['reading', 'want', 'done', 'notes'];
+    const LABELS: Record<Group, string> = { ...STATUS_LABELS, notes: 'Notes' };
     const bySlug = new Map(allPapers().map((p) => [p.slug, p]));
 
-    const loading = document.getElementById('loading')!;
-    const signedout = document.getElementById('signedout')!;
-    const empty = document.getElementById('empty')!;
-    const board = document.getElementById('board')!;
-    const filter = document.getElementById('lib-filter')!;
-    const fStatus = document.getElementById('f-status') as HTMLSelectElement;
+    const $ = (id: string) => document.getElementById(id)!;
+    const loading = $('loading'), signedout = $('signedout'), empty = $('empty'), board = $('board');
+    const filter = $('lib-filter');
+    const fStatus = $('f-status') as HTMLSelectElement;
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
     function applyFilter() {
       const v = fStatus.value;
@@ -46,43 +60,85 @@ import Base from '../layouts/Base.astro';
     }
     fStatus.addEventListener('change', applyFilter);
 
+    function renderStats(rows: any[], notes: Map<string, string>) {
+      const now = new Date();
+      const done = rows.filter((r) => r.status === 'done');
+      const thisMonth = done.filter((r) => {
+        const d = new Date(r.updated_at);
+        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+      });
+      $('s-month').textContent = String(thisMonth.length);
+      $('s-done').textContent = String(done.length);
+      $('s-reading').textContent = String(rows.filter((r) => r.status === 'reading').length);
+      $('s-want').textContent = String(rows.filter((r) => r.status === 'want').length);
+      $('s-notes').textContent = String(notes.size);
+
+      // Favourite topics: what you've finished or are reading (fallback: anything saved).
+      const pool = rows.filter((r) => r.status !== 'want');
+      const tally = new Map<string, number>();
+      for (const r of (pool.length ? pool : rows)) {
+        const t = bySlug.get(r.paper_slug)?.subfield_tags?.[0] ?? 'bioinformatics';
+        tally.set(t, (tally.get(t) ?? 0) + 1);
+      }
+      const top = [...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+      const topics = $('s-topics');
+      if (top.length) {
+        topics.innerHTML = 'Your top topics: ' + top
+          .map(([t, n]) => `<a href="/topic/${t}">${esc(tagLabel(t))}</a> <span>${n}</span>`)
+          .join(' · ');
+        topics.hidden = false;
+      }
+      $('stats').hidden = false;
+    }
+
     async function run(user: any) {
       if (!user) { loading.hidden = true; signedout.hidden = false; return; }
 
-      const { data, error } = await supabase!
-        .from('reading_list')
-        .select('paper_slug,status,updated_at')
-        .order('updated_at', { ascending: false });
+      const [list, noteRes] = await Promise.all([
+        supabase!.from('reading_list').select('paper_slug,status,updated_at').order('updated_at', { ascending: false }),
+        supabase!.from('paper_notes').select('paper_slug,body,updated_at').order('updated_at', { ascending: false }),
+      ]);
       loading.hidden = true;
-      if (error) { empty.textContent = 'Could not load your library.'; empty.hidden = false; return; }
+      if (list.error) { empty.textContent = 'Could not load your library.'; empty.hidden = false; return; }
 
-      const rows = (data ?? []).filter((r: any) => bySlug.has(r.paper_slug));
-      if (!rows.length) { empty.hidden = false; return; }
+      const rows = (list.data ?? []).filter((r: any) => bySlug.has(r.paper_slug));
+      const notes = new Map<string, string>();
+      if (!noteRes.error) (noteRes.data ?? []).forEach((n: any) => bySlug.has(n.paper_slug) && notes.set(n.paper_slug, n.body));
 
-      const groups: Record<string, any[]> = { want: [], reading: [], done: [] };
-      rows.forEach((r: any) => groups[r.status]?.push(r));
+      if (!rows.length && !notes.size) { empty.hidden = false; return; }
+      renderStats(rows, notes);
+
+      const groups: Record<Group, string[]> = { want: [], reading: [], done: [], notes: [] };
+      rows.forEach((r: any) => groups[r.status as ReadingStatus]?.push(r.paper_slug));
+      // The Notes column lists every paper you've written on (newest note first).
+      groups.notes = [...notes.keys()];
 
       board.hidden = false;
       filter.hidden = false;
-      for (const status of ORDER) {
-        const items = groups[status];
+      for (const g of ORDER) {
+        const items = groups[g];
         if (!items.length) continue;
         const col = document.createElement('section');
         col.className = 'lib-col';
-        col.dataset.status = status;
-        col.innerHTML = `<h2>${STATUS_LABELS[status]} <span class="badge">${items.length}</span></h2>`;
-        for (const r of items) {
-          const p = bySlug.get(r.paper_slug)!;
+        col.dataset.status = g;
+        col.innerHTML = `<h2>${LABELS[g]} <span class="badge">${items.length}</span></h2>`;
+        for (const slug of items) {
+          const p = bySlug.get(slug)!;
           const a = document.createElement('a');
           a.className = 'lib-row';
           a.href = `/paper/${p.slug}`;
-          a.innerHTML = `<span class="lib-title">${p.title}</span>` +
-            `<span class="lib-meta">${p.venue ?? ''}${p.venue ? ' · ' : ''}${formatDate(p.publication_date)}</span>`;
+          const note = notes.get(slug);
+          const max = g === 'notes' ? 400 : 110;
+          a.innerHTML = `<span class="lib-title">${esc(p.title)}</span>` +
+            `<span class="lib-meta">${esc(p.venue ?? '')}${p.venue ? ' · ' : ''}${formatDate(p.publication_date)}</span>` +
+            (note ? `<span class="lib-note${g === 'notes' ? ' full' : ''}">✎ ${esc(note.length > max ? note.slice(0, max) + '…' : note)}</span>` : '');
           col.appendChild(a);
         }
         board.appendChild(col);
       }
-      applyFilter(); // open on the default status (Reading)
+      // Open on "Reading" if there is any, otherwise show everything.
+      if (!groups.reading.length && fStatus.value === 'reading') fStatus.value = '';
+      applyFilter();
     }
     onceSession(run);
   </script>
