@@ -1,5 +1,72 @@
 [
   {
+    "slug": "filtr-compiling-bioinformatics-recurrences-461869",
+    "doi": "10.1145/3839504",
+    "title": "Filtr: Compiling Bioinformatics Recurrences",
+    "authors": [
+      "Bala Vinaithirthan",
+      "Shiv Sundram",
+      "Sneha D. Goenka",
+      "Fredrik Kjølstad"
+    ],
+    "venue": "Proceedings of the ACM on Programming Languages",
+    "publication_date": "2026-10-01",
+    "source": "openalex",
+    "is_preprint": false,
+    "oa_status": "diamond",
+    "license": "cc-by",
+    "original_url": "https://doi.org/10.1145/3839504",
+    "pdf_original_url": "https://dl.acm.org/doi/pdf/10.1145/3839504?download=true",
+    "hosted_pdf_path": null,
+    "can_host": true,
+    "abstract": "Many bioinformatics algorithms, such as sequence alignment and structure prediction, can be expressed as recurrence equations over a dynamic programming matrix. Efficient implementations of these algorithms for large-scale biological data often require changing the order in which matrix cells are calculated and pruning ineffectual regions of the matrix from consideration altogether, but these techniques typically complicate implementation. We introduce Filtr, a domain-specific language (DSL) and compiler framework for bioinformatics recurrences. Filtr keeps the core recurrence rules separate from the pruning and scheduling strategies, where pruning acts as an approximation to limit where in the DP matrix cells are computed, and scheduling determines the iteration order for how cells are explored. Filtr compiles these high-level descriptions into optimized C++ code that matches the performance of hand-tuned implementations while enabling rapid exploration of new heuristics. Filtr is competitive with hand-optimized sequence-alignment libraries, ranging from 0.95× to 30× faster across biological benchmarks.",
+    "subfield_tags": [
+      "bioinformatics"
+    ],
+    "tag_accent": "A",
+    "difficulty_level": "intermediate",
+    "summary": {
+      "tldr": "The Filtr domain-specific language and compiler framework separates dynamic programming recurrence rules from pruning and scheduling strategies, generating optimized C++ code that is 0.95x to 30x faster than hand-optimized sequence-alignment libraries.",
+      "problem": "Implementing efficient dynamic programming algorithms for large-scale biological data is difficult because optimizing the matrix calculation order and pruning ineffectual regions heavily complicates the code.",
+      "methods": "The authors developed Filtr, a domain-specific language (DSL) and compiler framework that separates core recurrence equations from pruning and scheduling strategies, compiling these high-level descriptions into optimized C++ code.",
+      "findings": "Filtr successfully compiles high-level descriptions of bioinformatics recurrences into C++ code that matches the performance of hand-tuned implementations. Across biological benchmarks, Filtr's generated code is competitive with hand-optimized sequence-alignment libraries, achieving speeds ranging from 0.95x to 30x faster.",
+      "why": "By decoupling the algorithm's logic from its optimization strategies, Filtr allows researchers to rapidly explore new heuristics without sacrificing the performance required for large-scale biological data.",
+      "limitations": "The provided text does not specify any limitations of the Filtr framework.",
+      "takeaway": "Filtr is a new DSL that simplifies the implementation of dynamic programming algorithms in bioinformatics by separating logic from optimization, achieving up to 30x speedups over hand-optimized libraries.",
+      "topic": "bioinformatics",
+      "difficulty": "intermediate",
+      "model": "gemini-pro-latest",
+      "provider": "google"
+    },
+    "summary_provider": "google",
+    "used_full_text": false,
+    "verifier_score": 0.98,
+    "verifier_verdict": "pass",
+    "verifier_provider": "anthropic",
+    "verifier_notes": "The summary accurately reflects the paper's claims, methods, and performance figures without introducing fabricated facts.",
+    "verifier_unsupported_claims": [],
+    "status": "published",
+    "key_terms": [
+      {
+        "term": "sequence alignment",
+        "definition": "A computational method of arranging biological sequences to identify regions of similarity, evolutionary origin, or functional relationships."
+      },
+      {
+        "term": "dynamic programming matrix",
+        "definition": "A data grid used to store solutions to subproblems, preventing redundant computations during complex optimization tasks."
+      },
+      {
+        "term": "recurrence equations",
+        "definition": "Mathematical formulas that define each value in a sequence or grid using the values of previously calculated elements."
+      },
+      {
+        "term": "domain-specific language",
+        "definition": "A programming language designed specifically to solve problems within a particular specialized field rather than for general-purpose use."
+      }
+    ],
+    "date_posted": "2026-12-23T14:02:10.664103+00:00"
+  },
+  {
     "slug": "contributions-of-biodiversity-genomics-and-bioinformatics-to-d660bb",
     "doi": "10.1038/s41893-026-01995-5",
     "title": "Contributions of biodiversity genomics and bioinformatics to Africa’s One Health plans",
