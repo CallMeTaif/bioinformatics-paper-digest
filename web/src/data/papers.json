@@ -1,5 +1,70 @@
 [
   {
+    "slug": "novotax-sample-specific-database-construction-for-prokaryoti-3fe72b",
+    "doi": "10.1093/bioinformatics/btag860",
+    "title": "NovoTax: sample-specific database construction for prokaryotic mass spectrometry-based proteomics",
+    "authors": [
+      "Dennis Svedberg",
+      "André Mateus"
+    ],
+    "venue": "Bioinformatics",
+    "publication_date": "2026-11-24",
+    "source": "openalex",
+    "is_preprint": false,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "original_url": "https://doi.org/10.1093/bioinformatics/btag860",
+    "pdf_original_url": "https://academic.oup.com/bioinformatics/advance-article-pdf/doi/10.1093/bioinformatics/btag860/74028887/btag860.pdf",
+    "hosted_pdf_path": null,
+    "can_host": true,
+    "abstract": "SUMMARY: Traditional mass spectrometry-based proteomics typically requires prior knowledge of sample composition to match spectra to peptides. Here, we introduce a pipeline (NovoTax) to identify well matching prokaryotic proteomes directly from bottom-up proteomics data. The approach combines peptide sequencing tools with an optimized implementation of peptide searching against an extensive proteome database. On a benchmark dataset of species isolates, we identified the reported species and strain neighborhood in the majority of cases and showed that in discordant cases NovoTax databases better reflected the protein content of the sample. Interestingly, NovoTax was also able to identify additional species in samples. The algorithm also identified the most abundant organisms in bacterial communities. In summary, NovoTax provides a compact proteome database that enables downstream use of conventional proteomics search engines. AVAILABILITY AND IMPLEMENTATION: The open-source software is available on GitHub at https://github.com/mateuslab-prot/NovoTax (https://doi.org/10.5281/zenodo.23732583).",
+    "subfield_tags": [
+      "proteomics"
+    ],
+    "tag_accent": "C",
+    "difficulty_level": "intermediate",
+    "summary": {
+      "tldr": "NovoTax is a pipeline that identifies well-matching prokaryotic proteomes directly from bottom-up mass spectrometry data to build sample-specific databases.",
+      "problem": "Traditional mass spectrometry-based proteomics requires prior knowledge of a sample's composition to match spectra to peptides, which limits the analysis of unknown samples.",
+      "methods": "The authors developed NovoTax, a pipeline that combines peptide sequencing tools with optimized peptide searching against an extensive proteome database, and tested it on a benchmark dataset of species isolates and bacterial communities.",
+      "findings": "NovoTax identified the reported species and strain neighborhood in the majority of cases on a benchmark dataset of species isolates. In discordant cases, NovoTax databases better reflected the sample's protein content. It also identified additional species in the samples and the most abundant organisms in bacterial communities.",
+      "why": "It creates a compact proteome database directly from the data, enabling the use of conventional proteomics search engines even when the sample composition is initially unknown.",
+      "limitations": "The provided text does not specify any limitations or constraints of the NovoTax pipeline.",
+      "takeaway": "NovoTax allows researchers to perform bottom-up proteomics on prokaryotic samples without prior knowledge of their composition by automatically constructing a sample-specific database.",
+      "topic": "proteomics",
+      "difficulty": "intermediate",
+      "model": "gemini-pro-latest",
+      "provider": "google"
+    },
+    "summary_provider": "google",
+    "used_full_text": false,
+    "verifier_score": 0.98,
+    "verifier_verdict": "pass",
+    "verifier_provider": "anthropic",
+    "verifier_notes": "The summary accurately reflects the paper's abstract with no fabricated facts or figures.",
+    "verifier_unsupported_claims": [],
+    "status": "published",
+    "key_terms": [
+      {
+        "term": "bottom-up proteomics",
+        "definition": "A method identifying proteins by first digesting them into smaller fragments called peptides, which are then analyzed using mass spectrometry."
+      },
+      {
+        "term": "peptides",
+        "definition": "Short chains of amino acids that make up proteins, generated during analysis to help identify the original intact proteins."
+      },
+      {
+        "term": "proteomes",
+        "definition": "The entire sets of proteins expressed by an organism, cell type, or biological sample under specific conditions."
+      },
+      {
+        "term": "prokaryotic",
+        "definition": "Pertaining to single-celled organisms, such as bacteria and archaea, that lack a membrane-bound nucleus."
+      }
+    ],
+    "date_posted": "2026-12-30T14:32:47.492845+00:00"
+  },
+  {
     "slug": "in-situ-profiling-of-plasma-cell-clonality-with-image-based--c2d9b3",
     "doi": "10.1038/s41592-026-03296-3",
     "title": "In situ profiling of plasma cell clonality with image-based single-cell transcriptomics",
