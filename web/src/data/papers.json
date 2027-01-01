@@ -1,5 +1,71 @@
 [
   {
+    "slug": "dna-methylation-is-associated-with-transcriptional-variabili-7fa9df",
+    "doi": "10.1186/s12870-026-10064-0",
+    "title": "DNA methylation is associated with transcriptional variability and transposon-driven trans-regulation under drought in wheat landraces",
+    "authors": [
+      "Isaac J. Reynolds",
+      "Liam J. Barratt",
+      "Andrea L. Harper"
+    ],
+    "venue": "BMC Plant Biology",
+    "publication_date": "2026-10-16",
+    "source": "openalex",
+    "is_preprint": false,
+    "oa_status": "gold",
+    "license": "cc-by",
+    "original_url": "https://doi.org/10.1186/s12870-026-10064-0",
+    "pdf_original_url": null,
+    "hosted_pdf_path": null,
+    "can_host": true,
+    "abstract": "Background Bread wheat (Triticum aestivum) is essential for food security, but increasingly frequent droughts threaten yields. While wheat’s transcriptional responses to drought are well characterised, DNA methylation’s role remains poorly understood. Wheat landrace panels possess extensive genomic diversity shaped by long-term environmental adaptation, making them a powerful tool for dissecting drought response mechanisms. Results We profiled single-base methylomes and transcriptomes from wheat seedlings before and after drought exposure; by pooling DNA from a small landrace panel, we captured population-level methylation patterns reflecting environmental adaptation. Gene body methylation was significantly positively associated with high, stable gene expression under stress conditions, and genic differentially methylated regions targeted stress-associated genes. Many genes associated with differential methylation maintained stable transcription across drought exposure, suggesting a potential stabilising role for DNA methylation. Differential methylation heavily localised to intergenic and transposon regions; the ancient retrotransposon family RLX_famc9 emerged as a prominent methylation target under drought. RLX_famc9 shared sequence similarity with drought-responsive genes, was enriched for differential methylation, and was downregulated under drought, supporting a speculative model in which drought-induced hypermethylation suppresses TE-derived trans-regulatory activity, ultimately moderating the expression of target genes. We also implicate ROS1a glycosylases in demethylation under drought. Conclusions DNA methylation likely has an intricate regulatory role under drought, with ROS1a-mediated demethylation, genic methylation potentially promoting high and stable expression, and methylation-controlled transposons potentially modulating gene expression in trans. These shared epigenomic signatures highlight regulatory mechanisms and offer potential epimarkers that could be leveraged to enhance drought resilience in elite cultivars.",
+    "subfield_tags": [
+      "epigenomics"
+    ],
+    "tag_accent": "G",
+    "difficulty_level": "intermediate",
+    "summary": {
+      "tldr": "In wheat seedlings exposed to drought, gene body DNA methylation is linked to stable gene expression, while hypermethylation of the RLX_famc9 retrotransposon family may suppress its trans-regulatory activity.",
+      "problem": "While the transcriptional responses of bread wheat to drought are well known, the specific regulatory role of DNA methylation in these stress responses remains poorly understood.",
+      "methods": "The researchers profiled single-base methylomes and transcriptomes from a pooled DNA sample of a small panel of bread wheat (Triticum aestivum) landrace seedlings before and after drought exposure.",
+      "findings": "Gene body methylation was significantly positively associated with high and stable gene expression under drought stress. Differential methylation primarily localized to intergenic and transposon regions, particularly targeting the ancient retrotransposon family RLX_famc9, which was downregulated under drought. The study also implicated ROS1a glycosylases in the demethylation process during drought exposure.",
+      "why": "Understanding these shared epigenomic signatures provides potential epigenetic markers that could be leveraged to breed or engineer enhanced drought resilience in elite wheat cultivars.",
+      "limitations": "The paper notes that the model proposing drought-induced hypermethylation suppresses transposon-derived trans-regulatory activity is speculative, and the study relied on pooling DNA from a small landrace panel.",
+      "takeaway": "DNA methylation in wheat under drought stress helps stabilize gene expression and targets specific retrotransposons like RLX_famc9 to potentially modulate stress-responsive genes.",
+      "topic": "epigenomics",
+      "difficulty": "intermediate",
+      "model": "gemini-pro-latest",
+      "provider": "google"
+    },
+    "summary_provider": "google",
+    "used_full_text": false,
+    "verifier_score": 0.98,
+    "verifier_verdict": "pass",
+    "verifier_provider": "anthropic",
+    "verifier_notes": "The summary accurately reflects the paper's problem, methods, findings, and limitations without introducing unsupported claims.",
+    "verifier_unsupported_claims": [],
+    "status": "published",
+    "key_terms": [
+      {
+        "term": "DNA methylation",
+        "definition": "A chemical modification where methyl groups attach to DNA molecules, influencing gene activity without altering the underlying sequence."
+      },
+      {
+        "term": "landraces",
+        "definition": "Traditional, locally adapted plant varieties that have developed genetic diversity through long-term cultivation in specific environments."
+      },
+      {
+        "term": "differentially methylated regions",
+        "definition": "Specific stretches of DNA that show significant differences in methylation patterns between distinct experimental groups or environmental conditions."
+      },
+      {
+        "term": "retrotransposon",
+        "definition": "A mobile genetic element that duplicates itself within a genome by copying its DNA into RNA and back into DNA."
+      }
+    ],
+    "date_posted": "2027-01-01T15:10:28.008572+00:00"
+  },
+  {
     "slug": "novotax-sample-specific-database-construction-for-prokaryoti-3fe72b",
     "doi": "10.1093/bioinformatics/btag860",
     "title": "NovoTax: sample-specific database construction for prokaryotic mass spectrometry-based proteomics",
